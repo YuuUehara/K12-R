@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1748" viewBox="0 0 2400 1748">
-<title>美国 K–12 单栋校舍两层网络拓扑</title>
-<desc>高中经学区广域网集中上网。主配线间的两台核心交换机堆叠，兼任汇聚与三层网关。三个配线间各有一台 PoE 接入交换机，分别通过独立的两条光纤直连两台核心，每个配线间对应一个 LACP 聚合组。</desc>
+<title>美国 K–12 单栋校舍接线示例</title>
+<desc>高中经学区广域网集中上网。主配线间的两台核心交换机堆叠，兼任汇聚与三层网关。图中只展开三个布线区域，不代表全校楼层或房间总数。三个配线间各有一台 PoE 接入交换机，分别通过两条光纤链路直连两台核心，每个配线间对应一个 LACP 聚合组。</desc>
 <defs>
 <linearGradient id="dark" x2="0.95" y2="0.35"><stop stop-color="#12365f"/><stop offset="1" stop-color="#205591"/></linearGradient>
 <linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#F3FAFF"/><stop offset="1" stop-color="#BBDAFC"/></linearGradient>
@@ -8,7 +8,7 @@
 </defs>
 <rect x="0" y="0" width="2400" height="1748" rx="0" fill="white" stroke="none" stroke-width="1.7"/>
 <g id="header">
-<text x="48" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="49" fill="#102E50">美国 K–12 单栋校舍两层网络拓扑</text>
+<text x="48" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="49" fill="#102E50">美国 K–12 单栋校舍接线示例</text>
 <path d="M1120 56h78" fill="none" stroke="#1162CA" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="1218" y="65" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="27" fill="#163455">上联核心 A</text>
 <path d="M1410 56h78" fill="none" stroke="#AD4C16" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -899,12 +899,12 @@
 </g>
 <g id="notes">
 <text x="50" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="27" fill="#102E50">业务 VLAN 示例</text>
-<text x="313" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">教学  10</text>
+<text x="313" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">有线教学  10</text>
 <text x="518" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">办公  20</text>
 <text x="724" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">教师无线  30</text>
 <text x="997" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">学生无线  40</text>
 <text x="1264" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">安防  50</text>
-<text x="50" y="1490" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="25" fill="#475F79">本例每个 IDF 展示一台接入交换机。教室内有线设备各自布线，图中按房间合并走线。交叉处留白表示链路互不相连。</text>
+<text x="50" y="1490" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="25" fill="#475F79">仅展示三个布线区，未列出全部楼层和教室。室内有线设备各自布线，图中按房间合并走线。交叉处留白表示链路互不相连。</text>
 </g>
 </g>
 </svg>
