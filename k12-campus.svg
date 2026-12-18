@@ -1,0 +1,910 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1748" viewBox="0 0 2400 1748">
+<title>美国 K–12 单栋校舍两层网络拓扑</title>
+<desc>高中经学区广域网集中上网。主配线间的两台核心交换机堆叠，兼任汇聚与三层网关。三个配线间各有一台 PoE 接入交换机，分别通过独立的两条光纤直连两台核心，每个配线间对应一个 LACP 聚合组。</desc>
+<defs>
+<linearGradient id="dark" x2="0.95" y2="0.35"><stop stop-color="#12365f"/><stop offset="1" stop-color="#205591"/></linearGradient>
+<linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#F3FAFF"/><stop offset="1" stop-color="#BBDAFC"/></linearGradient>
+<linearGradient id="screen" x2="0.85" y2="1"><stop stop-color="#BCF2F7"/><stop offset="1" stop-color="#6CB1EC"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="2400" height="1748" rx="0" fill="white" stroke="none" stroke-width="1.7"/>
+<g id="header">
+<text x="48" y="72" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="49" fill="#102E50">美国 K–12 单栋校舍两层网络拓扑</text>
+<path d="M1120 56h78" fill="none" stroke="#1162CA" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1218" y="65" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="27" fill="#163455">上联核心 A</text>
+<path d="M1410 56h78" fill="none" stroke="#AD4C16" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1508" y="65" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="27" fill="#163455">上联核心 B</text>
+<path d="M1700 56h78" fill="none" stroke="#587897" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1798" y="65" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="27" fill="#163455">其他有线链路</text>
+<path d="M2050 56h78" stroke="#00897D" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="4 8"/>
+<text x="2148" y="65" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="27" fill="#163455">无线接入</text>
+<path d="M48 106H2352" fill="none" stroke="#D9E4EF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="district">
+<rect x="48" y="135" width="2304" height="180" rx="19" fill="#F2F7FC" stroke="none" stroke-width="1.7"/>
+<path d="M370 225H485 M911 225H990 M1410 225H1610 M1610 185V265 M1610 185H1710 M1610 265H1710 M1200 282V360" fill="none" stroke="#587897" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1610" cy="225" r="5.8" fill="#587897" stroke="white" stroke-width="1.6"/>
+<g transform="translate(137,230) scale(1)">
+<path d="M-25 20C-51 20 -49 -12 -28 -12C-26 -35 11 -42 19 -17C41 -20 51 18 26 20Z" fill="url(#sky)" stroke="#245C99" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="-5" r="15" fill="none" stroke="#245C99" stroke-width="2"/>
+<path d="M-15 -5H15M0 -20C-10 -13 -10 3 0 10C10 3 10 -13 0 -20" fill="none" stroke="#245C99" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="204" y="237" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="32" fill="#102E50">互联网</text>
+<rect x="485" y="166" width="426" height="118" rx="16" fill="#FFF7F1" stroke="#EABBA1" stroke-width="2"/>
+<g transform="translate(562,224) scale(1)">
+<rect x="-47" y="-30" width="79" height="58" rx="4" fill="#E87446" stroke="#AC492B" stroke-width="2"/>
+<path d="M-46 -16h77" fill="none" stroke="#FFE0CC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-46 -1h77" fill="none" stroke="#FFE0CC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-46 14h77" fill="none" stroke="#FFE0CC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-8 -29.0v12" fill="none" stroke="#FFE0CC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-28 -14.5v12" fill="none" stroke="#FFE0CC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12 -14.5v12" fill="none" stroke="#FFE0CC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-8 0.0v12" fill="none" stroke="#FFE0CC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-28 14.5v12" fill="none" stroke="#FFE0CC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M12 14.5v12" fill="none" stroke="#FFE0CC" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M23 -15Q36 -7 50 -6V7Q49 29 23 39Q-3 29 -4 7V-6Q10 -7 23 -15Z" fill="#102E50" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M10 10L19 19L36 1" fill="none" stroke="#78E4D1" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="756" y="217" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="31" fill="#163455">学区出口防火墙</text>
+<text x="756" y="256" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="24" fill="#475F79">集中上网与内容过滤</text>
+<rect x="990" y="168" width="420" height="114" rx="16" fill="white" stroke="#AAC4DF" stroke-width="2"/>
+<g transform="translate(1062,230) scale(1)">
+<path d="M-25 20C-51 20 -49 -12 -28 -12C-26 -35 11 -42 19 -17C41 -20 51 18 26 20Z" fill="url(#sky)" stroke="#245C99" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-21 -7L0 -16L21 -7L0 2Z" fill="#245C99" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-12 -1V7Q0 14 12 7V-1L0 5Z" fill="#245C99" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M19 -6V5" fill="none" stroke="#245C99" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1252" y="218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="32" fill="#163455">学区广域网</text>
+<text x="1252" y="256" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="25" fill="#245C99">District WAN</text>
+<rect x="1710" y="155" width="552" height="60" rx="12" fill="white" stroke="#BED1E5" stroke-width="1.7"/>
+<g transform="translate(1780,185) scale(0.73)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1854" y="195" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="26" fill="#163455">同学区小学（仅示上联）</text>
+<rect x="1710" y="235" width="552" height="60" rx="12" fill="white" stroke="#BED1E5" stroke-width="1.7"/>
+<g transform="translate(1780,265) scale(0.73)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1854" y="275" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="26" fill="#163455">同学区初中（仅示上联）</text>
+</g>
+<g id="school">
+<text x="48" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="35" fill="#102E50">高中主配线间 MDF</text>
+<text x="48" y="446" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">双核心同时承担汇聚与三层网关功能</text>
+<rect x="978" y="360" width="444" height="102" rx="15" fill="#E6F6F3" stroke="#91CFC3" stroke-width="2"/>
+<g transform="translate(1054,412) scale(1)">
+<circle cx="0" cy="0" r="36" fill="#166F7B" stroke="none" stroke-width="1"/>
+<path d="M-19 -9H19L10 -18M19 10H-19L-10 19" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="1260" y="422" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="32" fill="#163455">学校边界路由器</text>
+<text x="1700" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="30" fill="#102E50">楼层配线间 IDF</text>
+<text x="1700" y="446" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">每台接入交换机分别直连核心 A 和核心 B</text>
+<path d="M1080 462V505H730V559 M1320 462V505H1670V559" fill="none" stroke="#587897" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(0,218) scale(1)">
+<g id="core">
+<path d="M475 394H514 M1886 394H1925 M946 386H1454 M946 402H1454" fill="none" stroke="#587897" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1200" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="27" fill="#102E50">核心堆叠链路</text>
+<text x="1200" y="439" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="23" fill="#475F79">两台设备组成一个逻辑核心</text>
+<rect x="514.0" y="341.0" width="432" height="106" rx="15" fill="url(#dark)" stroke="none" stroke-width="2.4"/>
+<g transform="translate(597.0,395) scale(0.95)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="797" y="405" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="32" fill="white">核心交换机 A</text>
+<rect x="1454.0" y="341.0" width="432" height="106" rx="15" fill="url(#dark)" stroke="none" stroke-width="2.4"/>
+<g transform="translate(1537.0,395) scale(0.95)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1737" y="405" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="32" fill="white">核心交换机 B</text>
+<rect x="48" y="311" width="427" height="166" rx="16" fill="#F2F7FC" stroke="#C9DCEF" stroke-width="2"/>
+<g transform="translate(119,394) scale(1)">
+<rect x="-37" y="-40" width="74" height="24" rx="4" fill="#234D7B" stroke="#102E50" stroke-width="1.7"/>
+<rect x="-31" y="-34" width="35" height="12" rx="2" fill="#123052" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="-32" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="-32" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-16" y="-32" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-10" y="-32" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-4" y="-32" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<circle cx="15" cy="-28" r="2.6" fill="#71F0D0" stroke="none" stroke-width="1"/>
+<circle cx="25" cy="-28" r="2.6" fill="#A5C7FF" stroke="none" stroke-width="1"/>
+<rect x="-37" y="-12" width="74" height="24" rx="4" fill="#234D7B" stroke="#102E50" stroke-width="1.7"/>
+<rect x="-31" y="-6" width="35" height="12" rx="2" fill="#123052" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="-4" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="-4" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-16" y="-4" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-10" y="-4" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-4" y="-4" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<circle cx="15" cy="0" r="2.6" fill="#71F0D0" stroke="none" stroke-width="1"/>
+<circle cx="25" cy="0" r="2.6" fill="#A5C7FF" stroke="none" stroke-width="1"/>
+<rect x="-37" y="16" width="74" height="24" rx="4" fill="#234D7B" stroke="#102E50" stroke-width="1.7"/>
+<rect x="-31" y="22" width="35" height="12" rx="2" fill="#123052" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="24" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="24" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-16" y="24" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-10" y="24" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<rect x="-4" y="24" width="2" height="8" rx="1" fill="#85B5DB" stroke="none" stroke-width="1.7"/>
+<circle cx="15" cy="28" r="2.6" fill="#71F0D0" stroke="none" stroke-width="1"/>
+<circle cx="25" cy="28" r="2.6" fill="#A5C7FF" stroke="none" stroke-width="1"/>
+</g>
+<text x="187" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="30" fill="#102E50">校内服务器区</text>
+<text x="187" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">DHCP、DNS、统一认证</text>
+<text x="187" y="442" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">教学资源库、视频存储</text>
+<rect x="1925" y="311" width="427" height="166" rx="16" fill="#F2F7FC" stroke="#C9DCEF" stroke-width="2"/>
+<g transform="translate(1996,394) scale(1)">
+<path d="M-9.959999999999999 -10.8Q0 -19.56 9.959999999999999 -10.8" fill="none" stroke="#00897D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.259999999999998 -17.3Q0 -33.36 18.259999999999998 -17.3" fill="none" stroke="#00897D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-26.56 -23.8Q0 -47.16 26.56 -23.8" fill="none" stroke="#00897D" stroke-width="4.6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="-4" r="4" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-40" y="9" width="80" height="24" rx="5" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-33" y="16" width="32" height="10" rx="2" fill="#A3C5EB" stroke="none" stroke-width="1.7"/>
+<circle cx="11" cy="21" r="2.3" fill="#77F1CD" stroke="none" stroke-width="1"/>
+<circle cx="20" cy="21" r="2.3" fill="#77F1CD" stroke="none" stroke-width="1"/>
+<circle cx="29" cy="21" r="2.3" fill="#77F1CD" stroke="none" stroke-width="1"/>
+</g>
+<text x="2064" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="30" fill="#102E50">无线控制器 WLC</text>
+<text x="2064" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">统一管理各区域 AP</text>
+<text x="2064" y="442" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">下发 SSID 与接入策略</text>
+</g>
+<g id="uplinks">
+<rect x="56" y="773" width="740" height="601" rx="21" fill="#F1F6FC" stroke="none" stroke-width="1.7"/>
+<rect x="830" y="773" width="740" height="601" rx="21" fill="#F1F6FC" stroke="none" stroke-width="1.7"/>
+<rect x="1616" y="773" width="740" height="601" rx="21" fill="#F1F6FC" stroke="none" stroke-width="1.7"/>
+<g id="lag-1-a">
+<path d="M590 447V486L322 712V810" fill="none" stroke="white" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M590 447V486L322 712V810" fill="none" stroke="#1162CA" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="590" cy="447" r="7" fill="#1162CA" stroke="white" stroke-width="2.2"/>
+</g>
+<g id="lag-2-a">
+<path d="M730 447V486L1096 712V810" fill="none" stroke="white" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M730 447V486L1096 712V810" fill="none" stroke="#1162CA" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="730" cy="447" r="7" fill="#1162CA" stroke="white" stroke-width="2.2"/>
+</g>
+<g id="lag-3-a">
+<path d="M870 447V486L1882 712V810" fill="none" stroke="white" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M870 447V486L1882 712V810" fill="none" stroke="#1162CA" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="870" cy="447" r="7" fill="#1162CA" stroke="white" stroke-width="2.2"/>
+</g>
+<g id="lag-1-b">
+<path d="M1530 447V486L530 712V810" fill="none" stroke="white" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1530 447V486L530 712V810" fill="none" stroke="#AD4C16" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1530" cy="447" r="7" fill="#AD4C16" stroke="white" stroke-width="2.2"/>
+</g>
+<g id="lag-2-b">
+<path d="M1670 447V486L1304 712V810" fill="none" stroke="white" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1670 447V486L1304 712V810" fill="none" stroke="#AD4C16" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1670" cy="447" r="7" fill="#AD4C16" stroke="white" stroke-width="2.2"/>
+</g>
+<g id="lag-3-b">
+<path d="M1810 447V486L2090 712V810" fill="none" stroke="white" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1810 447V486L2090 712V810" fill="none" stroke="#AD4C16" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1810" cy="447" r="7" fill="#AD4C16" stroke="white" stroke-width="2.2"/>
+</g>
+<text x="52" y="534" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">每台接入交换机独立聚合</text>
+<text x="52" y="574" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">两条 10 GbE 光纤上联</text>
+<text x="52" y="611" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">组成一个 LACP 聚合组</text>
+<text x="2050" y="534" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">单链路故障</text>
+<text x="2050" y="574" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">该组保留一条上联</text>
+<text x="2050" y="611" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">可用线速为 10 Gb/s</text>
+<text x="426" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">LAG 1</text>
+<text x="1200" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">LAG 2</text>
+<text x="1986" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">LAG 3</text>
+</g>
+<g id="access">
+<rect x="106.0" y="810.0" width="640" height="84" rx="15" fill="#FFFFFF" stroke="#A1BDDB" stroke-width="2.4"/>
+<g transform="translate(189.0,853) scale(0.95)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<path d="M40 -16L29 3H38L34 16L50 -5H40L46 -16Z" fill="#FFD260" stroke="#102E50" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="493" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">西翼 1F  IDF · PoE 接入交换机</text>
+<rect x="880.0" y="810.0" width="640" height="84" rx="15" fill="#FFFFFF" stroke="#A1BDDB" stroke-width="2.4"/>
+<g transform="translate(963.0,853) scale(0.95)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<path d="M40 -16L29 3H38L34 16L50 -5H40L46 -16Z" fill="#FFD260" stroke="#102E50" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="1267" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">西翼 2F  IDF · PoE 接入交换机</text>
+<rect x="1666.0" y="810.0" width="640" height="84" rx="15" fill="#FFFFFF" stroke="#A1BDDB" stroke-width="2.4"/>
+<g transform="translate(1749.0,853) scale(0.95)">
+<g transform="translate(0,-1) scale(1)">
+<path d="M-57 -4L-44 -18H44L57 -4V12H-57Z" fill="#9FC5ED" stroke="#102E50" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-52 -5L-43 -15H42L52 -5Z" fill="#D2E6FF" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-20 -10H-3l-4 -3M20 -10H3l4 3" fill="none" stroke="#245C99" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-58" y="-5" width="116" height="22" rx="3" fill="#1C4675" stroke="#102E50" stroke-width="1.6"/>
+<rect x="-49" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-48" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-39" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-38" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-29" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-28" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-19" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-18" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="-9" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="-8" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="1" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="2" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="11" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="12" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="21" y="2" width="7.5" height="8" rx="1" fill="#B3CFEB" stroke="none" stroke-width="1.7"/>
+<rect x="22" y="3" width="5.5" height="4.5" rx="0.4" fill="#0C2948" stroke="none" stroke-width="1.7"/>
+<rect x="35" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<rect x="45" y="2" width="7" height="8" rx="1" fill="#54D8CE" stroke="none" stroke-width="1.7"/>
+<path d="M40 -16L29 3H38L34 16L50 -5H40L46 -16Z" fill="#FFD260" stroke="#102E50" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="2053" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">东翼 1F  IDF · PoE 接入交换机</text>
+<circle cx="322" cy="810" r="6.8" fill="#1162CA" stroke="white" stroke-width="2"/>
+<circle cx="530" cy="810" r="6.8" fill="#AD4C16" stroke="white" stroke-width="2"/>
+<path d="M426 894V955 M184 955V925H668V955" fill="none" stroke="#587897" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="426" cy="925" r="5.8" fill="#587897" stroke="white" stroke-width="1.6"/>
+<circle cx="1096" cy="810" r="6.8" fill="#1162CA" stroke="white" stroke-width="2"/>
+<circle cx="1304" cy="810" r="6.8" fill="#AD4C16" stroke="white" stroke-width="2"/>
+<path d="M1200 894V955 M958 955V925H1442V955" fill="none" stroke="#587897" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1200" cy="925" r="5.8" fill="#587897" stroke="white" stroke-width="1.6"/>
+<circle cx="1882" cy="810" r="6.8" fill="#1162CA" stroke="white" stroke-width="2"/>
+<circle cx="2090" cy="810" r="6.8" fill="#AD4C16" stroke="white" stroke-width="2"/>
+<path d="M1986 894V955 M1744 955V925H2228V955" fill="none" stroke="#587897" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1986" cy="925" r="5.8" fill="#587897" stroke="white" stroke-width="1.6"/>
+</g>
+<g id="area-1">
+<rect x="70" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="70" y="955" width="228" height="63" rx="14" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<rect x="70" y="988" width="228" height="30" rx="0" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<text x="184" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#205E9F">101 教室</text>
+<path d="M91 1019V1209" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M91 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="91" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(137,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-22 32L-16 15H16L22 32M0 15V30" fill="none" stroke="#102E50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-47" y="-30" width="94" height="51" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-43" y="-26" width="86" height="42" rx="2" fill="#19776F" stroke="none" stroke-width="1.7"/>
+<path d="M-31 5V-14H-7ZM10 4H31M10 -6H23M10 -15H31" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="20" y="13" width="13" height="2" rx="0" fill="#FFDA78" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="174" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">交互大屏</text>
+<path d="M91 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="91" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(137,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="174" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">教师电脑</text>
+<path d="M91 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(137,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="174" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+<path d="M137 1237v22" stroke="#00897D" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="3 6"/>
+<g transform="translate(137,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+<path d="M-40 18L-49 28Q-49 32 -45 32H45Q49 32 49 28L40 18Z" fill="#BFDAF1" stroke="#102E50" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-10" y="23" width="20" height="3" rx="1" fill="#102E50" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="174" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="18" fill="#00897D">Chromebook</text>
+</g>
+<g id="area-2">
+<rect x="312" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="312" y="955" width="228" height="63" rx="14" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<rect x="312" y="988" width="228" height="30" rx="0" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<text x="426" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#205E9F">102 教室</text>
+<path d="M333 1019V1209" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M333 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="333" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(379,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-22 32L-16 15H16L22 32M0 15V30" fill="none" stroke="#102E50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-47" y="-30" width="94" height="51" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-43" y="-26" width="86" height="42" rx="2" fill="#19776F" stroke="none" stroke-width="1.7"/>
+<path d="M-31 5V-14H-7ZM10 4H31M10 -6H23M10 -15H31" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="20" y="13" width="13" height="2" rx="0" fill="#FFDA78" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="416" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">交互大屏</text>
+<path d="M333 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="333" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(379,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="416" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">教师电脑</text>
+<path d="M333 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(379,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="416" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+<path d="M379 1237v22" stroke="#00897D" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="3 6"/>
+<g transform="translate(379,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+<path d="M-40 18L-49 28Q-49 32 -45 32H45Q49 32 49 28L40 18Z" fill="#BFDAF1" stroke="#102E50" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-10" y="23" width="20" height="3" rx="1" fill="#102E50" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="416" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="18" fill="#00897D">Chromebook</text>
+</g>
+<g id="area-3">
+<rect x="554" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="554" y="955" width="228" height="63" rx="14" fill="#FCE7CF" stroke="none" stroke-width="1.7"/>
+<rect x="554" y="988" width="228" height="30" rx="0" fill="#FCE7CF" stroke="none" stroke-width="1.7"/>
+<text x="668" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#88451A">办公室与走廊</text>
+<path d="M575 1019V1285" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M575 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="575" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(621,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="658" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">教师电脑</text>
+<path d="M575 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="575" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(621,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-26" y="-32" width="52" height="40" rx="2" fill="white" stroke="#102E50" stroke-width="2.6"/>
+<rect x="-38" y="-14" width="76" height="36" rx="5" fill="#39638E" stroke="#102E50" stroke-width="2.6"/>
+<circle cx="28" cy="-5" r="3" fill="#65E6C6" stroke="none" stroke-width="1"/>
+<rect x="-29" y="3" width="58" height="12" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-23" y="8" width="46" height="24" rx="1" fill="white" stroke="#102E50" stroke-width="2.2"/>
+<path d="M-15 16H15M-15 23H4" fill="none" stroke="#245C99" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="658" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">网络打印机</text>
+<path d="M575 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="575" cy="1209" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(621,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-26 -3V22H-40M-40 9V32" fill="none" stroke="#102E50" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(24)">
+<rect x="-39" y="-23" width="70" height="37" rx="5" fill="#D4E7FB" stroke="#102E50" stroke-width="3"/>
+<rect x="17" y="-23" width="20" height="37" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<circle cx="27" cy="-5" r="7" fill="#8FE2ED" stroke="none" stroke-width="1"/>
+<circle cx="28" cy="-5" r="4" fill="#245C99" stroke="none" stroke-width="1"/>
+<path d="M-45 -14V-26H40L33 -18H-32Z" fill="#F1F8FF" stroke="#102E50" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<text x="658" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">走廊摄像机</text>
+<path d="M575 1285h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(621,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-22" y="-35" width="44" height="71" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-17" y="-27" width="34" height="34" rx="3" fill="#ACD6F1" stroke="none" stroke-width="1.7"/>
+<circle cx="0" cy="-16" r="5" fill="#245C99" stroke="none" stroke-width="1"/>
+<path d="M-10 1Q-10 -9 0 -9Q10 -9 10 1Z" fill="#245C99" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-10" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<circle cx="10" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<rect x="-6" y="26" width="12" height="2" rx="1" fill="white" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="658" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">楼层门禁</text>
+</g>
+<g id="area-4">
+<rect x="844" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="844" y="955" width="228" height="63" rx="14" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<rect x="844" y="988" width="228" height="30" rx="0" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<text x="958" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#205E9F">201 教室</text>
+<path d="M865 1019V1209" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M865 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="865" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(911,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-22 32L-16 15H16L22 32M0 15V30" fill="none" stroke="#102E50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-47" y="-30" width="94" height="51" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-43" y="-26" width="86" height="42" rx="2" fill="#19776F" stroke="none" stroke-width="1.7"/>
+<path d="M-31 5V-14H-7ZM10 4H31M10 -6H23M10 -15H31" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="20" y="13" width="13" height="2" rx="0" fill="#FFDA78" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="948" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">交互大屏</text>
+<path d="M865 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="865" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(911,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="948" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">教师电脑</text>
+<path d="M865 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(911,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="948" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+<path d="M911 1237v22" stroke="#00897D" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="3 6"/>
+<g transform="translate(911,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+<path d="M-40 18L-49 28Q-49 32 -45 32H45Q49 32 49 28L40 18Z" fill="#BFDAF1" stroke="#102E50" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-10" y="23" width="20" height="3" rx="1" fill="#102E50" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="948" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="18" fill="#00897D">Chromebook</text>
+</g>
+<g id="area-5">
+<rect x="1086" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="1086" y="955" width="228" height="63" rx="14" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<rect x="1086" y="988" width="228" height="30" rx="0" fill="#DCEBFF" stroke="none" stroke-width="1.7"/>
+<text x="1200" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#205E9F">202 教室</text>
+<path d="M1107 1019V1209" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1107 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1107" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1153,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-22 32L-16 15H16L22 32M0 15V30" fill="none" stroke="#102E50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-47" y="-30" width="94" height="51" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-43" y="-26" width="86" height="42" rx="2" fill="#19776F" stroke="none" stroke-width="1.7"/>
+<path d="M-31 5V-14H-7ZM10 4H31M10 -6H23M10 -15H31" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="20" y="13" width="13" height="2" rx="0" fill="#FFDA78" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1190" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">交互大屏</text>
+<path d="M1107 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1107" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1153,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="1190" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">教师电脑</text>
+<path d="M1107 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(1153,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1190" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+<path d="M1153 1237v22" stroke="#00897D" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="3 6"/>
+<g transform="translate(1153,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+<path d="M-40 18L-49 28Q-49 32 -45 32H45Q49 32 49 28L40 18Z" fill="#BFDAF1" stroke="#102E50" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-10" y="23" width="20" height="3" rx="1" fill="#102E50" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1190" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="18" fill="#00897D">Chromebook</text>
+</g>
+<g id="area-6">
+<rect x="1328" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="1328" y="955" width="228" height="63" rx="14" fill="#FCE7CF" stroke="none" stroke-width="1.7"/>
+<rect x="1328" y="988" width="228" height="30" rx="0" fill="#FCE7CF" stroke="none" stroke-width="1.7"/>
+<text x="1442" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#88451A">办公室与走廊</text>
+<path d="M1349 1019V1285" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1349 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1349" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1395,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="1432" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">教师电脑</text>
+<path d="M1349 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1349" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1395,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-26" y="-32" width="52" height="40" rx="2" fill="white" stroke="#102E50" stroke-width="2.6"/>
+<rect x="-38" y="-14" width="76" height="36" rx="5" fill="#39638E" stroke="#102E50" stroke-width="2.6"/>
+<circle cx="28" cy="-5" r="3" fill="#65E6C6" stroke="none" stroke-width="1"/>
+<rect x="-29" y="3" width="58" height="12" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-23" y="8" width="46" height="24" rx="1" fill="white" stroke="#102E50" stroke-width="2.2"/>
+<path d="M-15 16H15M-15 23H4" fill="none" stroke="#245C99" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="1432" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">网络打印机</text>
+<path d="M1349 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1349" cy="1209" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1395,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-26 -3V22H-40M-40 9V32" fill="none" stroke="#102E50" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(24)">
+<rect x="-39" y="-23" width="70" height="37" rx="5" fill="#D4E7FB" stroke="#102E50" stroke-width="3"/>
+<rect x="17" y="-23" width="20" height="37" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<circle cx="27" cy="-5" r="7" fill="#8FE2ED" stroke="none" stroke-width="1"/>
+<circle cx="28" cy="-5" r="4" fill="#245C99" stroke="none" stroke-width="1"/>
+<path d="M-45 -14V-26H40L33 -18H-32Z" fill="#F1F8FF" stroke="#102E50" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<text x="1432" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">走廊摄像机</text>
+<path d="M1349 1285h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(1395,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-22" y="-35" width="44" height="71" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-17" y="-27" width="34" height="34" rx="3" fill="#ACD6F1" stroke="none" stroke-width="1.7"/>
+<circle cx="0" cy="-16" r="5" fill="#245C99" stroke="none" stroke-width="1"/>
+<path d="M-10 1Q-10 -9 0 -9Q10 -9 10 1Z" fill="#245C99" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-10" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<circle cx="10" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<rect x="-6" y="26" width="12" height="2" rx="1" fill="white" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1432" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">楼层门禁</text>
+</g>
+<g id="area-7">
+<rect x="1630" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="1630" y="955" width="228" height="63" rx="14" fill="#E5E0F8" stroke="none" stroke-width="1.7"/>
+<rect x="1630" y="988" width="228" height="30" rx="0" fill="#E5E0F8" stroke="none" stroke-width="1.7"/>
+<text x="1744" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#594998">前台与校办</text>
+<path d="M1651 1019V1209" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1651 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1651" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1697,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="1734" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">办公电脑</text>
+<path d="M1651 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1651" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1697,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-26" y="-32" width="52" height="40" rx="2" fill="white" stroke="#102E50" stroke-width="2.6"/>
+<rect x="-38" y="-14" width="76" height="36" rx="5" fill="#39638E" stroke="#102E50" stroke-width="2.6"/>
+<circle cx="28" cy="-5" r="3" fill="#65E6C6" stroke="none" stroke-width="1"/>
+<rect x="-29" y="3" width="58" height="12" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-23" y="8" width="46" height="24" rx="1" fill="white" stroke="#102E50" stroke-width="2.2"/>
+<path d="M-15 16H15M-15 23H4" fill="none" stroke="#245C99" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="1734" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">网络打印机</text>
+<path d="M1651 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(1697,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1734" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+<path d="M1697 1237v22" stroke="#00897D" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="3 6"/>
+<g transform="translate(1697,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-28" y="-33" width="52" height="67" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-24" y="-29" width="44" height="55" rx="3" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<circle cx="-2" cy="30" r="2" fill="white" stroke="none" stroke-width="1"/>
+<rect x="6" y="-10" width="30" height="49" rx="4" fill="#102E50" stroke="white" stroke-width="2"/>
+<rect x="10" y="-5" width="22" height="36" rx="1" fill="#77CFD1" stroke="none" stroke-width="1.7"/>
+<circle cx="21" cy="34" r="1.4" fill="white" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="1734" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#00897D">办公平板</text>
+</g>
+<g id="area-8">
+<rect x="1872" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="1872" y="955" width="228" height="63" rx="14" fill="#E5E0F8" stroke="none" stroke-width="1.7"/>
+<rect x="1872" y="988" width="228" height="30" rx="0" fill="#E5E0F8" stroke="none" stroke-width="1.7"/>
+<text x="1986" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#594998">图书馆</text>
+<path d="M1893 1019V1209" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1893 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1893" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1939,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="1976" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">检索电脑</text>
+<path d="M1893 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1893" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(1939,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-26" y="-32" width="52" height="40" rx="2" fill="white" stroke="#102E50" stroke-width="2.6"/>
+<rect x="-38" y="-14" width="76" height="36" rx="5" fill="#39638E" stroke="#102E50" stroke-width="2.6"/>
+<circle cx="28" cy="-5" r="3" fill="#65E6C6" stroke="none" stroke-width="1"/>
+<rect x="-29" y="3" width="58" height="12" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-23" y="8" width="46" height="24" rx="1" fill="white" stroke="#102E50" stroke-width="2.2"/>
+<path d="M-15 16H15M-15 23H4" fill="none" stroke="#245C99" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="1976" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">网络打印机</text>
+<path d="M1893 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(1939,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="1976" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+<path d="M1939 1237v22" stroke="#00897D" stroke-width="3.7" stroke-linecap="round" stroke-dasharray="3 6"/>
+<g transform="translate(1939,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-28" y="-33" width="52" height="67" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-24" y="-29" width="44" height="55" rx="3" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<circle cx="-2" cy="30" r="2" fill="white" stroke="none" stroke-width="1"/>
+<rect x="6" y="-10" width="30" height="49" rx="4" fill="#102E50" stroke="white" stroke-width="2"/>
+<rect x="10" y="-5" width="22" height="36" rx="1" fill="#77CFD1" stroke="none" stroke-width="1.7"/>
+<circle cx="21" cy="34" r="1.4" fill="white" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="1976" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#00897D">移动终端</text>
+</g>
+<g id="area-9">
+<rect x="2114" y="955" width="228" height="388" rx="15" fill="#FFFFFF" stroke="#D1DFED" stroke-width="1.6"/>
+<rect x="2114" y="955" width="228" height="63" rx="14" fill="#FCE7CF" stroke="none" stroke-width="1.7"/>
+<rect x="2114" y="988" width="228" height="30" rx="0" fill="#FCE7CF" stroke="none" stroke-width="1.7"/>
+<text x="2228" y="997" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="28" fill="#88451A">门厅与出入口</text>
+<path d="M2135 1019V1285" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M2135 1057h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2135" cy="1057" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(2181,1057) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-5" y="11" width="10" height="18" rx="0" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-22" y="26" width="44" height="5" rx="2" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-40" y="-30" width="80" height="50" rx="4" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-36" y="-26" width="72" height="40" rx="1" fill="url(#screen)" stroke="none" stroke-width="1.7"/>
+<path d="M-36 13L-11 -10L2 0L19 -13L36 3V14Z" fill="#558ACB" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-22" cy="-15" r="5" fill="#FFF7C8" stroke="none" stroke-width="1"/>
+</g>
+</g>
+<text x="2218" y="1066" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">值班电脑</text>
+<path d="M2135 1133h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2135" cy="1133" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(2181,1133) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<path d="M-26 -3V22H-40M-40 9V32" fill="none" stroke="#102E50" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="rotate(24)">
+<rect x="-39" y="-23" width="70" height="37" rx="5" fill="#D4E7FB" stroke="#102E50" stroke-width="3"/>
+<rect x="17" y="-23" width="20" height="37" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<circle cx="27" cy="-5" r="7" fill="#8FE2ED" stroke="none" stroke-width="1"/>
+<circle cx="28" cy="-5" r="4" fill="#245C99" stroke="none" stroke-width="1"/>
+<path d="M-45 -14V-26H40L33 -18H-32Z" fill="#F1F8FF" stroke="#102E50" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+</g>
+<text x="2218" y="1142" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">监控摄像机</text>
+<path d="M2135 1209h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="2135" cy="1209" r="4" fill="#587897" stroke="none" stroke-width="1"/>
+<g transform="translate(2181,1209) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-22" y="-35" width="44" height="71" rx="6" fill="#102E50" stroke="none" stroke-width="1.7"/>
+<rect x="-17" y="-27" width="34" height="34" rx="3" fill="#ACD6F1" stroke="none" stroke-width="1.7"/>
+<circle cx="0" cy="-16" r="5" fill="#245C99" stroke="none" stroke-width="1"/>
+<path d="M-10 1Q-10 -9 0 -9Q10 -9 10 1Z" fill="#245C99" stroke="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-10" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<circle cx="0" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<circle cx="10" cy="18" r="2.4" fill="#88EBD4" stroke="none" stroke-width="1"/>
+<rect x="-6" y="26" width="12" height="2" rx="1" fill="white" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="2218" y="1218" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">入口门禁</text>
+<path d="M2135 1285h17" fill="none" stroke="#587897" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(2181,1285) scale(0.59)">
+<g transform="translate(0,0) scale(1)">
+<rect x="-35" y="-31" width="70" height="62" rx="17" fill="white" stroke="#102E50" stroke-width="2.5"/>
+<path d="M-10.4 -0.40000000000000036Q0 -9.89 10.4 -0.40000000000000036" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-18.400000000000002 -8.400000000000002Q0 -25.189999999999998 18.400000000000002 -8.400000000000002" fill="none" stroke="#00897D" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="0" cy="8" r="3.5" fill="#00897D" stroke="none" stroke-width="1"/>
+<rect x="-8" y="21" width="16" height="3" rx="1" fill="#66CDBC" stroke="none" stroke-width="1.7"/>
+</g>
+</g>
+<text x="2218" y="1294" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#163455">无线 AP</text>
+</g>
+<g id="notes">
+<text x="50" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="27" fill="#102E50">业务 VLAN 示例</text>
+<text x="313" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">教学  10</text>
+<text x="518" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">办公  20</text>
+<text x="724" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">教师无线  30</text>
+<text x="997" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">学生无线  40</text>
+<text x="1264" y="1427" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="26" fill="#163455">安防  50</text>
+<text x="50" y="1490" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="25" fill="#475F79">本例每个 IDF 展示一台接入交换机。教室内有线设备各自布线，图中按房间合并走线。交叉处留白表示链路互不相连。</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+idf,access_switch,access_port,core,core_port,lag,rate_gbps
+West-1F,SW-W1,U1,Core-A,A1,1,10
+West-1F,SW-W1,U2,Core-B,B1,1,10
+West-2F,SW-W2,U1,Core-A,A2,2,10
+West-2F,SW-W2,U2,Core-B,B2,2,10
+East-1F,SW-E1,U1,Core-A,A3,3,10
+East-1F,SW-E1,U2,Core-B,B3,3,10
