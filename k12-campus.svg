@@ -113,23 +113,23 @@
 <text x="1854" y="275" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="26" fill="#163455">同学区初中（仅示上联）</text>
 </g>
 <g id="school">
-<text x="48" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="35" fill="#102E50">高中主配线间 MDF</text>
-<text x="48" y="446" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">双核心同时承担汇聚与三层网关功能</text>
+<text x="48" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="35" fill="#102E50">学校主机房（MDF）</text>
+<text x="48" y="446" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">两台核心交换机连接各区并转发数据</text>
 <rect x="978" y="360" width="444" height="102" rx="15" fill="#E6F6F3" stroke="#91CFC3" stroke-width="2"/>
 <g transform="translate(1054,412) scale(1)">
 <circle cx="0" cy="0" r="36" fill="#166F7B" stroke="none" stroke-width="1"/>
 <path d="M-19 -9H19L10 -18M19 10H-19L-10 19" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
-<text x="1260" y="422" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="32" fill="#163455">学校边界路由器</text>
-<text x="1700" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="30" fill="#102E50">楼层配线间 IDF</text>
+<text x="1260" y="422" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="32" fill="#163455">学校路由器</text>
+<text x="1700" y="403" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="30" fill="#102E50">各区配线间（IDF）</text>
 <text x="1700" y="446" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">每台接入交换机分别直连核心 A 和核心 B</text>
 <path d="M1080 462V505H730V559 M1320 462V505H1670V559" fill="none" stroke="#587897" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 <g transform="translate(0,218) scale(1)">
 <g id="core">
 <path d="M475 394H514 M1886 394H1925 M946 386H1454 M946 402H1454" fill="none" stroke="#587897" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1200" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="27" fill="#102E50">核心堆叠链路</text>
-<text x="1200" y="439" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="23" fill="#475F79">两台设备组成一个逻辑核心</text>
+<text x="1200" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="27" fill="#102E50">两台核心交换机互联</text>
+<text x="1200" y="439" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="23" fill="#475F79">堆叠后作为一组工作</text>
 <rect x="514.0" y="341.0" width="432" height="106" rx="15" fill="url(#dark)" stroke="none" stroke-width="2.4"/>
 <g transform="translate(597.0,395) scale(0.95)">
 <g transform="translate(0,-1) scale(1)">
@@ -233,7 +233,7 @@
 </g>
 <text x="2064" y="365" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="30" fill="#102E50">无线控制器 WLC</text>
 <text x="2064" y="406" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">统一管理各区域 AP</text>
-<text x="2064" y="442" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">下发 SSID 与接入策略</text>
+<text x="2064" y="442" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="23" fill="#475F79">设置无线网名与权限</text>
 </g>
 <g id="uplinks">
 <rect x="56" y="773" width="740" height="601" rx="21" fill="#F1F6FC" stroke="none" stroke-width="1.7"/>
@@ -269,15 +269,15 @@
 <path d="M1810 447V486L2090 712V810" fill="none" stroke="#AD4C16" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1810" cy="447" r="7" fill="#AD4C16" stroke="white" stroke-width="2.2"/>
 </g>
-<text x="52" y="534" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">每台接入交换机独立聚合</text>
-<text x="52" y="574" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">两条 10 GbE 光纤上联</text>
-<text x="52" y="611" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">组成一个 LACP 聚合组</text>
-<text x="2050" y="534" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">单链路故障</text>
-<text x="2050" y="574" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">该组保留一条上联</text>
-<text x="2050" y="611" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">可用线速为 10 Gb/s</text>
-<text x="426" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">LAG 1</text>
-<text x="1200" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">LAG 2</text>
-<text x="1986" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">LAG 3</text>
+<text x="52" y="534" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">每个配线间两条光纤</text>
+<text x="52" y="574" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">一条接核心 A</text>
+<text x="52" y="611" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">另一条接核心 B</text>
+<text x="2050" y="534" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">一条光纤中断</text>
+<text x="2050" y="574" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">另一条继续传输</text>
+<text x="2050" y="611" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="24" fill="#475F79">速率为 10 Gb/s</text>
+<text x="426" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">第 1 组</text>
+<text x="1200" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">第 2 组</text>
+<text x="1986" y="765" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="26" fill="#102E50">第 3 组</text>
 </g>
 <g id="access">
 <rect x="106.0" y="810.0" width="640" height="84" rx="15" fill="#FFFFFF" stroke="#A1BDDB" stroke-width="2.4"/>
@@ -308,7 +308,7 @@
 <path d="M40 -16L29 3H38L34 16L50 -5H40L46 -16Z" fill="#FFD260" stroke="#102E50" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
-<text x="493" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">西翼 1F  IDF · PoE 接入交换机</text>
+<text x="493" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">西翼一楼 · PoE 接入交换机</text>
 <rect x="880.0" y="810.0" width="640" height="84" rx="15" fill="#FFFFFF" stroke="#A1BDDB" stroke-width="2.4"/>
 <g transform="translate(963.0,853) scale(0.95)">
 <g transform="translate(0,-1) scale(1)">
@@ -337,7 +337,7 @@
 <path d="M40 -16L29 3H38L34 16L50 -5H40L46 -16Z" fill="#FFD260" stroke="#102E50" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
-<text x="1267" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">西翼 2F  IDF · PoE 接入交换机</text>
+<text x="1267" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">西翼二楼 · PoE 接入交换机</text>
 <rect x="1666.0" y="810.0" width="640" height="84" rx="15" fill="#FFFFFF" stroke="#A1BDDB" stroke-width="2.4"/>
 <g transform="translate(1749.0,853) scale(0.95)">
 <g transform="translate(0,-1) scale(1)">
@@ -366,7 +366,7 @@
 <path d="M40 -16L29 3H38L34 16L50 -5H40L46 -16Z" fill="#FFD260" stroke="#102E50" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 </g>
 </g>
-<text x="2053" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">东翼 1F  IDF · PoE 接入交换机</text>
+<text x="2053" y="863" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">东翼一楼 · PoE 接入交换机</text>
 <circle cx="322" cy="810" r="6.8" fill="#1162CA" stroke="white" stroke-width="2"/>
 <circle cx="530" cy="810" r="6.8" fill="#AD4C16" stroke="white" stroke-width="2"/>
 <path d="M426 894V955 M184 955V925H668V955" fill="none" stroke="#587897" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>

@@ -1,117 +1,119 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1270" viewBox="0 0 1680 1270">
-<title>美国 K–12 校园网架构选型</title><desc>上半部比较校内单中心、双核心和分区汇聚，下半部比较学区集中、双中心和学校本地出口。两部分独立选择。</desc><defs>
+<title>&#32654;&#22269; K&#8211;12 &#26657;&#22253;&#32593;&#26550;&#26500;&#36873;&#22411;</title><desc>&#19978;&#21322;&#37096;&#27604;&#36739;&#26657;&#20869;&#21333;&#20013;&#24515;&#12289;&#21452;&#26680;&#24515;&#21644;&#20998;&#21306;&#27719;&#32858;&#65292;&#19979;&#21322;&#37096;&#27604;&#36739;&#23398;&#21306;&#38598;&#20013;&#12289;&#21452;&#20013;&#24515;&#21644;&#23398;&#26657;&#26412;&#22320;&#20986;&#21475;&#12290;&#20004;&#37096;&#20998;&#29420;&#31435;&#36873;&#25321;&#12290;</desc><defs>
 <linearGradient id="dark" x2="0.95" y2="0.35"><stop stop-color="#12365f"/><stop offset="1" stop-color="#205591"/></linearGradient>
 <linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#F3FAFF"/><stop offset="1" stop-color="#BBDAFC"/></linearGradient>
 <linearGradient id="screen" x2="0.85" y2="1"><stop stop-color="#BCF2F7"/><stop offset="1" stop-color="#6CB1EC"/></linearGradient>
 </defs>
 <rect x="0" y="0" width="1680" height="1270" rx="0" fill="#fff" stroke="none" stroke-width="1.7"/>
-<text x="40" y="63" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="41" fill="#102E50">美国 K–12 校园网架构选型</text>
-<text x="1636" y="60" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="end" font-weight="400" font-size="26" fill="#475F79">校内分层和互联网出口可独立选择</text>
+<text x="40" y="63" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="41" fill="#102E50">&#32654;&#22269; K&#8211;12 &#26657;&#22253;&#32593;&#26550;&#26500;&#36873;&#22411;</text>
+<text x="1636" y="60" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="end" font-weight="400" font-size="26" fill="#475F79">&#26657;&#20869;&#20998;&#23618;&#21644;&#20114;&#32852;&#32593;&#20986;&#21475;&#21487;&#29420;&#31435;&#36873;&#25321;</text>
 <rect x="42" y="120" width="9" height="30" rx="3" fill="#00897D" stroke="none" stroke-width="1.7"/>
-<text x="68" y="145" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">01   校内 LAN</text>
-<text x="1636" y="144" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="end" font-weight="400" font-size="22" fill="#475F79">先核算光纤回传条件、端口规模和可接受的故障范围</text>
+<text x="68" y="145" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">01   &#26657;&#20869;&#25509;&#32447;&#26041;&#24335;</text>
+<text x="1636" y="144" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="end" font-weight="400" font-size="22" fill="#475F79">&#24067;&#32447;&#26465;&#20214;&#12289;&#35774;&#22791;&#23481;&#37327;&#21644;&#25925;&#38556;&#24433;&#21709;&#33539;&#22260;&#20915;&#23450;&#25509;&#32447;&#26041;&#24335;</text>
 <g transform="translate(298,178)">
 <rect x="-258" y="0" width="516" height="440" rx="20" fill="#F3F7FC" stroke="none" stroke-width="1.7"/>
-<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">A   单台中心交换机</text>
-<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">各配线间的光纤集中回到 MDF</text>
-<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#245C99">中心交换机故障影响全校</text>
+<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">A   &#25509;&#21040;&#19968;&#21488;&#20013;&#24515;&#20132;&#25442;&#26426;</text>
+<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">&#21508;&#21306;&#20809;&#32420;&#37117;&#33021;&#38138;&#21040;&#20027;&#26426;&#25151;</text>
+<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#245C99">&#20013;&#24515;&#20132;&#25442;&#26426;&#25925;&#38556;&#24433;&#21709;&#20840;&#26657;</text>
 <path d="M0 177V240 M-128 319V240H128V319" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-150.0" y="140" width="300" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="0" y="174" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">MDF 中心交换机</text>
+<text x="0" y="174" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#20013;&#24515;&#20132;&#25442;&#26426;</text>
 <rect x="-228.5" y="290" width="201" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-128" y="324" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">IDF 1 接入</text>
+<text x="-128" y="324" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#37197;&#32447;&#38388; 1</text>
 <rect x="27.5" y="290" width="201" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="128" y="324" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">IDF 2 接入</text>
+<text x="128" y="324" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#37197;&#32447;&#38388; 2</text>
 </g>
 <g transform="translate(840,178)">
-<rect x="-258" y="0" width="516" height="440" rx="20" fill="#F3F7FC" stroke="none" stroke-width="1.7"/>
-<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">B   双核心直连接入</text>
-<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">原图方案，每台接入交换机各有两条上联</text>
-<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#245C99">跨设备聚合需堆叠或 MLAG 支持</text>
+<rect x="-258" y="0" width="516" height="440" rx="20" fill="#EAF7F4" stroke="#148378" stroke-width="2.8"/>
+<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#006F67">B   &#30452;&#36830;&#20004;&#21488;&#26680;&#24515;&#20132;&#25442;&#26426;</text>
+<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">&#26412;&#20363;&#27599;&#20010;&#37197;&#32447;&#38388;&#37117;&#26377;&#20004;&#26465;&#20809;&#32420;</text>
+<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#006F67">&#19968;&#26465;&#20809;&#32420;&#20013;&#26029;&#65292;&#21478;&#19968;&#26465;&#20173;&#21487;&#29992;</text>
 <path d="M-128 166H128 M-128 152H128" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M-145 177V307 M-97 182L96 301" fill="none" stroke="#1262BE" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M97 182L-96 301" fill="none" stroke="#F3F7FC" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M145 177V307 M97 182L-96 301" fill="none" stroke="#B34E1A" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-193 179V307 M-129 179L-30 307 M-63 179L131 307" fill="none" stroke="#1262BE" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M193 179V307 M129 179L30 307 M63 179L-131 307" fill="none" stroke="#EAF7F4" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M193 179V307 M129 179L30 307 M63 179L-131 307" fill="none" stroke="#B34E1A" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-221.0" y="133" width="186" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="-128" y="167" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">核心 A</text>
+<text x="-128" y="167" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#26680;&#24515; A</text>
 <rect x="35.0" y="133" width="186" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="128" y="167" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">核心 B</text>
-<rect x="-228.5" y="291" width="201" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-128" y="325" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">IDF 1 接入</text>
-<rect x="27.5" y="291" width="201" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="128" y="325" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">IDF 2 接入</text>
+<text x="128" y="167" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#26680;&#24515; B</text>
+<rect x="-233.5" y="291" width="143" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
+<text x="-162" y="325" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#35199;&#32764;&#19968;&#27004;</text>
+<rect x="-71.5" y="291" width="143" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
+<text x="0" y="325" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#35199;&#32764;&#20108;&#27004;</text>
+<rect x="90.5" y="291" width="143" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
+<text x="162" y="325" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#19996;&#32764;&#19968;&#27004;</text>
 </g>
 <g transform="translate(1382,178)">
 <rect x="-258" y="0" width="516" height="440" rx="20" fill="#F3F7FC" stroke="none" stroke-width="1.7"/>
-<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">C   分区汇聚</text>
-<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">光纤分区集中，或一对核心容量不足</text>
-<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#245C99">按区域规划汇聚和冗余路径</text>
+<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">C   &#20808;&#25509;&#20837;&#21306;&#22495;&#26426;&#25151;</text>
+<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">&#37096;&#20998;&#20809;&#32420;&#21482;&#33021;&#38138;&#21040;&#38468;&#36817;&#30340;&#26426;&#25151;</text>
+<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#245C99">&#30001;&#21508;&#21306;&#30340;&#27719;&#32858;&#20132;&#25442;&#26426;&#36830;&#25509;&#20027;&#26426;&#25151;</text>
 <path d="M-128 333V143H128V333" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-157.5" y="117" width="315" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="0" y="151" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">校内核心层</text>
+<text x="0" y="151" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#20027;&#26426;&#25151;&#26680;&#24515;&#20132;&#25442;&#26426;</text>
 <rect x="-228.5" y="214" width="201" height="52" rx="9" fill="#E3ECFC" stroke="#92B4E1" stroke-width="2"/>
-<text x="-128" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#173E6A">区域 1 汇聚</text>
+<text x="-128" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#173E6A">&#21306;&#22495; 1 &#27719;&#32858;</text>
 <rect x="27.5" y="214" width="201" height="52" rx="9" fill="#E3ECFC" stroke="#92B4E1" stroke-width="2"/>
-<text x="128" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#173E6A">区域 2 汇聚</text>
+<text x="128" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#173E6A">&#21306;&#22495; 2 &#27719;&#32858;</text>
 <rect x="-228.5" y="311" width="201" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-128" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">区域 1 接入</text>
+<text x="-128" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#37197;&#32447;&#38388; 1</text>
 <rect x="27.5" y="311" width="201" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="128" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">区域 2 接入</text>
+<text x="128" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#37197;&#32447;&#38388; 2</text>
 </g>
 <rect x="42" y="680" width="9" height="30" rx="3" fill="#00897D" stroke="none" stroke-width="1.7"/>
-<text x="68" y="705" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">02   学区 WAN 与互联网出口</text>
-<text x="1636" y="704" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="end" font-weight="400" font-size="22" fill="#475F79">再判断哪些业务回学区、在哪里执行访问策略、故障后走哪条路径</text>
+<text x="68" y="705" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="700" font-size="28" fill="#102E50">02   &#23398;&#21306; WAN &#19982;&#20114;&#32852;&#32593;&#20986;&#21475;</text>
+<text x="1636" y="704" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="end" font-weight="400" font-size="22" fill="#475F79">&#20877;&#21028;&#26029;&#21738;&#20123;&#19994;&#21153;&#22238;&#23398;&#21306;&#12289;&#22312;&#21738;&#37324;&#25191;&#34892;&#35775;&#38382;&#31574;&#30053;&#12289;&#25925;&#38556;&#21518;&#36208;&#21738;&#26465;&#36335;&#24452;</text>
 <g transform="translate(298,741)">
 <rect x="-258" y="0" width="516" height="440" rx="20" fill="#F1F8F7" stroke="none" stroke-width="1.7"/>
-<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">D   学区集中出口</text>
-<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">各校的互联网流量经学区中心转发</text>
-<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#066758">要核算多校同时考试时的出口负载</text>
+<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">D   &#23398;&#21306;&#38598;&#20013;&#20986;&#21475;</text>
+<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">&#21508;&#26657;&#30340;&#20114;&#32852;&#32593;&#27969;&#37327;&#32463;&#23398;&#21306;&#20013;&#24515;&#36716;&#21457;</text>
+<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#066758">&#35201;&#26680;&#31639;&#22810;&#26657;&#21516;&#26102;&#32771;&#35797;&#26102;&#30340;&#20986;&#21475;&#36127;&#36733;</text>
 <path d="M0 240V334" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-224.0" y="119" width="188" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">学校 1</text>
+<text x="-130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#23398;&#26657; 1</text>
 <rect x="36.0" y="119" width="188" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">学校 2</text>
+<text x="130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#23398;&#26657; 2</text>
 <path d="M-130 170V240 M130 170V240" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-172.5" y="214" width="345" height="52" rx="9" fill="#DCF5EF" stroke="#72BDAF" stroke-width="2"/>
-<text x="0" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">学区 WAN</text>
+<text x="0" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">&#23398;&#21306; WAN</text>
 <rect x="-172.0" y="311" width="344" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="0" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">学区中心 → 互联网</text>
+<text x="0" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#23398;&#21306;&#20013;&#24515; &#8594; &#20114;&#32852;&#32593;</text>
 </g>
 <g transform="translate(840,741)">
 <rect x="-258" y="0" width="516" height="440" rx="20" fill="#F1F8F7" stroke="none" stroke-width="1.7"/>
-<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">E   学区双中心出口</text>
-<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">两处学区中心各自接入互联网</text>
-<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#066758">需验证故障切换及剩余出口容量</text>
+<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">E   &#23398;&#21306;&#21452;&#20013;&#24515;&#20986;&#21475;</text>
+<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">&#20004;&#22788;&#23398;&#21306;&#20013;&#24515;&#21508;&#33258;&#25509;&#20837;&#20114;&#32852;&#32593;</text>
+<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#066758">&#38656;&#39564;&#35777;&#25925;&#38556;&#20999;&#25442;&#21450;&#21097;&#20313;&#20986;&#21475;&#23481;&#37327;</text>
 <path d="M-130 149V344 M130 149V344" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-184.0" y="119" width="368" height="52" rx="9" fill="#DCF5EF" stroke="#72BDAF" stroke-width="2"/>
-<text x="0" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">各校经学区 WAN 接入</text>
+<text x="0" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">&#21508;&#26657;&#32463;&#23398;&#21306; WAN &#25509;&#20837;</text>
 <rect x="-228.0" y="214" width="196" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="-130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">中心 A</text>
+<text x="-130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#20013;&#24515; A</text>
 <rect x="32.0" y="214" width="196" height="52" rx="9" fill="#163F72" stroke="#163F72" stroke-width="2"/>
-<text x="130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">中心 B</text>
+<text x="130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="white">&#20013;&#24515; B</text>
 <rect x="-228.0" y="311" width="196" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">互联网</text>
+<text x="-130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#20114;&#32852;&#32593;</text>
 <rect x="32.0" y="311" width="196" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">互联网</text>
+<text x="130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#20114;&#32852;&#32593;</text>
 </g>
 <g transform="translate(1382,741)">
 <rect x="-258" y="0" width="516" height="440" rx="20" fill="#F1F8F7" stroke="none" stroke-width="1.7"/>
-<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">F   学校本地出口</text>
-<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">各校直接接入互联网，统一管理策略</text>
-<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#066758">边界过滤与日志需覆盖各学校</text>
+<text x="0" y="48" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="30" fill="#102E50">F   &#23398;&#26657;&#26412;&#22320;&#20986;&#21475;</text>
+<text x="0" y="93" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="400" font-size="21" fill="#475F79">&#21508;&#26657;&#30452;&#25509;&#25509;&#20837;&#20114;&#32852;&#32593;&#65292;&#32479;&#19968;&#31649;&#29702;&#31574;&#30053;</text>
+<text x="0" y="410" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="21" fill="#066758">&#36793;&#30028;&#36807;&#28388;&#19982;&#26085;&#24535;&#38656;&#35206;&#30422;&#21508;&#23398;&#26657;</text>
 <path d="M-130 140V330 M130 140V330" fill="none" stroke="#647E9A" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="-224.0" y="119" width="188" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">学校 1</text>
+<text x="-130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#23398;&#26657; 1</text>
 <rect x="36.0" y="119" width="188" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">学校 2</text>
+<text x="130" y="153" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#23398;&#26657; 2</text>
 <rect x="-230.0" y="214" width="200" height="52" rx="9" fill="#DCF5EF" stroke="#72BDAF" stroke-width="2"/>
-<text x="-130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">本地网关 1</text>
+<text x="-130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">&#26412;&#22320;&#32593;&#20851; 1</text>
 <rect x="30.0" y="214" width="200" height="52" rx="9" fill="#DCF5EF" stroke="#72BDAF" stroke-width="2"/>
-<text x="130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">本地网关 2</text>
+<text x="130" y="248" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#06594E">&#26412;&#22320;&#32593;&#20851; 2</text>
 <rect x="-228.0" y="311" width="196" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="-130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">互联网</text>
+<text x="-130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#20114;&#32852;&#32593;</text>
 <rect x="32.0" y="311" width="196" height="52" rx="9" fill="#FFF" stroke="#A5BBD3" stroke-width="2"/>
-<text x="130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">互联网</text>
+<text x="130" y="345" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" font-weight="700" font-size="22" fill="#163455">&#20114;&#32852;&#32593;</text>
 </g>
-<text x="42" y="1237" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#475F79">示意图只展示关键路径。原图采用 B + D。双中心不代表每校都有两条独立线路，双上联也不能消除单台接入交换机故障。</text>
+<text x="42" y="1237" font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="start" font-weight="400" font-size="22" fill="#475F79">&#31034;&#24847;&#22270;&#21482;&#23637;&#31034;&#20851;&#38190;&#36335;&#24452;&#12290;&#26412;&#20363;&#37319;&#29992; B + D&#12290;&#21452;&#20013;&#24515;&#19981;&#20195;&#34920;&#27599;&#26657;&#37117;&#26377;&#20004;&#26465;&#29420;&#31435;&#32447;&#36335;&#65292;&#21452;&#19978;&#32852;&#20063;&#19981;&#33021;&#28040;&#38500;&#21333;&#21488;&#25509;&#20837;&#20132;&#25442;&#26426;&#25925;&#38556;&#12290;</text>
 </svg>
