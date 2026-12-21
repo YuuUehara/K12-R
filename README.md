@@ -1,8 +1,10 @@
 # K12-R · 美国 K–12 校园网络系统需求与参考架构
 
-一堂课能否按时开始，取决于学生终端能否顺利联网、完成身份验证并打开课程；全学区同时在线考试时，还要确保每个考场都能稳定交卷，并且提交结果可以逐份核对。本项目以一所美国公立高中及其所属学区为例，调研梳理典型校园子场景、所需网络与系统功能边界、E-Rate 采购范围及已知主流方案对照（附录 `acceptance.md` 仅作后续试点阶段的可选参考）。
+本调研以美国公立学校及所属学区为对象，涵盖学校与学区的职责、校园拓扑选型、用户与终端、典型业务、子场景建模和已知解决方案。校内接线以一所高中为例，设备数量与并发负载均按示例条件计算。
 
-**演示文稿**：[在线预览 PDF（56 页）](K12-R.pdf) · [PowerPoint 源文件（56 页，含逐页讲解备注）](K12-R.pptx)
+**演示文稿**：[在线预览 PDF（61 页）](K12-R.pdf) · [PowerPoint 源文件（61 页，含逐页讲解备注）](K12-R.pptx)
+
+第 8 页展示学区与校园网络全图。第 10、14 页分别对照三种校内架构和三种互联网出口，第 17 页说明混合分流的适用边界。第 55–58 页按网络层级列出设备、职责和型号示例，区分学区招标要求、实际部署与厂商验证方案。
 
 **配套材料**：[宽屏全图 SVG](k12-overview.svg) · [高清 PNG](k12-overview.png) · [分层设备与职责](equipment.md) · [设备表 CSV](equipment.csv)
 
@@ -221,14 +223,16 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 
 ## 主流方案与授权模式对照
 
-| 方案路线 | 核心优势与典型场景 | 授权模式与到期行为 | 云断连生存力与调研边界 |
+订阅到期与管理平台失联是两种独立事件。下表区分管理权限、设备转发和技术支持。具体合同与软件版本决定实际适用范围。
+
+| 方案 | 主要功能 | 授权与部署条件 | 学区运维要求 |
 |---|---|---|---|
-| **Cisco Catalyst / Meraki** | Catalyst 适合精细园区与 mDNS 控制；Meraki 云管上手快、适合 Lean IT 多校管理 | Meraki 传统 Co-Term/PDL 30 天宽限期满后设备停服；新 Subscription 模式保转发但失控制台管控 | 须提前确认 Meraki 授权模式以防 E-Rate 跨期断档；访客隔离需补齐同网段隔离与 IPv6 |
-| **HPE Aruba（AOS-CX / Central）** | AirGroup 跨网段投屏成熟，园区 MLAG 与本地/云管灵活性高 | 硬件买断 + 可选云管订阅；订阅到期后失去云端集中管理，本地可继续转发与管理 | 云管与硬件解耦度较高，学区预算波动时保留本地运维缓冲 |
-| **HPE Juniper Mist** | Wireless/Wired Assurance（SLE 指标）与 Marvis 故障归因突出 | 1/3/5 年云订阅分级；到期后失去云管、AIOps 指标与支持 | 建议与 E-Rate C2 五年周期对齐，并核对本地转发/认证的断云表现 |
-| **Extreme Networks（XIQ / Fabric）** | 北美 K–12 份额高，Fabric Connect 自动编排简化跨校与跨楼层部署 | 硬件 + 云管订阅；提供 90 天续费宽限期，期满后停云管但既有本地配置可续跑 | 跨厂商混组时 Fabric 优势受限；90 天宽限期对学区年度审批较友好 |
-| **RUCKUS（BeamFlex+ / RUCKUS One）** | 自适应天线在高密教室与体育馆强干扰射频表现口碑强，订阅可跨代池化 | 统一设备订阅（Essentials / Professional）或存量本地控制器 | 无线高密口碑突出，有线与安全生态需结合学区现网整体评估 |
-| **Ubiquiti UniFi（低成本对照组）** | 硬件单价低、无强制年费订阅，常作为预算受限学区的比价基准 | 硬件买断，无订阅停服风险 | 缺少传统企业级 7×24 TAC、次日备件 SLA 及复杂 NAC/Fabric 编排 |
+| Cisco Catalyst / Meraki | Catalyst 支持 mDNS 服务发现控制，Meraki 提供跨校集中管理 | [Meraki Subscription](https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Subscription_Licensing/Subscription_-_License_Compliance_Cloud_Experience) 授权不合规且超过 30 天宽限期后，设备继续转发，管理受限 | Co-Term 与按设备授权的到期规则需分别核算 |
+| HPE Aruba | AirGroup 控制跨网段服务发现，Central 集中管理设备 | [Central 2.5.3](https://arubanetworking.hpe.com/techdocs/Archived/central/2.5.3/content/nms/subscriptions/key-management.htm) 的设备授权过期后，平台不再管理该设备 | 本地管理能力取决于设备系列和运行模式 |
+| HPE Juniper Mist | 无线体验指标与 Marvis 辅助定位接入异常 | [Mist 订阅说明](https://www.juniper.net/documentation/us/en/software/mist/mist-management/topics/concept/subscription-faq.html) 指出，到期后网络继续运行，已到期订阅不再获得相应支持 | 各类服务的订阅数量与期限需分别统计 |
+| Extreme Networks | ExtremeCloud IQ 集中管理，Fabric Connect 支持园区逻辑分段 | [ExtremeCloud IQ 23r5](https://documentation.extremenetworks.com/XIQ/23r5/licensing/downloads/ExtremeCloud%20IQ%20Licensing.pdf#page=17) 提供订阅到期通知 | 管理平台和附加功能的授权范围分别登记 |
+| RUCKUS | [BeamFlex](https://www.ruckusnetworks.com/technologies/wifi/beamflex/) 自适应天线与 RUCKUS One 集中管理 | 射频功能与管理订阅分别核算 | 礼堂和体育馆的容量还受信道复用、客户端和并发负载影响 |
+| Ubiquiti UniFi | 设备集中配置与管理 | [UniFi 自托管](https://help.ui.com/hc/en-us/articles/34210126298775-Self-Hosting-UniFi) 支持在自有服务器上运行管理软件 | 自托管需要主机维护、备份与恢复能力 |
 
 ## 设计参考
 
