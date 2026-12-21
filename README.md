@@ -4,7 +4,9 @@
 
 **演示文稿**：[在线预览 PDF（70 页）](K12-R.pdf) · [PowerPoint 源文件（70 页，含逐页讲解备注）](K12-R.pptx)
 
-第 8 页是网络全图。第 9–11 页从配线间位置、三种接线方式讲到双核心的六条光纤线路。第 14 页对照三种上网出口。第 63 页汇总全图四个区域的设备分工，第 64–67 页列出各区域的设备、职责和型号示例。
+第 8 页是网络全图。第 9–14 页依次说明配线间位置、接线方式、冗余线路和上网出口。第 15 页比较三种组合，包含学校本地上网与校务回传学区的混合分流示例。第 16 页列出四个学区的公开实例。
+
+第 17 页按角色、终端、接入方式、授权依据和服务展示对应关系。第 18、21 页分别列出人员终端和固定设备的接入方式。第 36 页是子场景树，点击场景名称可跳到相应页面。第 57 页汇总设备分工，第 58–61 页列出各区域的设备、职责和型号示例。
 
 **配套材料**：[宽屏全图 SVG](k12-overview.svg) · [高清 PNG](k12-overview.png) · [分层设备与职责](equipment.md) · [设备表 CSV](equipment.csv)
 
@@ -248,24 +250,26 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 - USAC 采购规则可查阅[成本分摊](https://www.usac.org/e-rate/applicant-process/before-you-begin/eligible-services-overview/cost-allocations-for-services/)、[竞标豁免](https://www.usac.org/e-rate/applicant-process/competitive-bidding/competitive-bidding-exemptions/)、[28 天等待期](https://www.usac.org/e-rate/applicant-process/competitive-bidding/28-day-waiting-period/)及[供应商评选](https://www.usac.org/e-rate/applicant-process/selecting-service-providers/)。
 - [联合验收计划中的政策与参考资料](acceptance.md#美国学校的政策与参考资料)：汇总美国校园多线电话（E911）、学生隐私（FERPA）与内容过滤（CIPA）的核对依据。
 
-## 子场景与公开方案拓扑图
+## 角色分层图、子场景与公开方案拓扑图
 
-主稿中的九张拓扑图由 PowerPoint 设备节点、文字和连接线组成，可直接复制并编辑。下列 PNG 仅保留图形和图内文字，尺寸为 2784 × 816。第 37–53 页所列六张图为场景模型，第 57、59、61 页按公开资料简化。
+主稿中的角色分层图、子场景树和九张拓扑图均可在 PowerPoint 中编辑。下列 PNG 仅保留图形和图内文字，尺寸为 2784 × 816。第 38–52 页所列六张图为场景模型，第 63、65、66 页的三张图按公开资料简化。
 
 | 主稿页码 | 宽屏 PNG | 图示范围 |
 |---|---|---|
-| 37 | [普通教室接入与供电](diagrams/classroom.png) | 3 个接入端口与 2 个 PoE 端口，虚线为无线连接 |
-| 39 | [跨教室投屏权限](diagrams/casting.png) | 发现记录与实际连接分开控制，橙色虚线为拒绝连接 |
-| 41 | [图书馆共享打印](diagrams/printing.png) | 学生提交、馆员管理、访客隔离，橙色虚线为禁止访问 |
-| 44 | [实验室批量更新](diagrams/updates.png) | 箭头为数据方向，外网流量从 60 GB 降至约 2 GB 的模型 |
-| 49 | [食堂收银隔离](diagrams/cafeteria.png) | 收银后台与学生上网分离，橙色虚线为禁止访问 |
-| 53 | [活动板房回传](diagrams/portables.png) | 楼间光纤与无线网桥为两种备选方式，虚线为点对点无线链路 |
-| 57 | [Cisco 与 Aruba 服务发现](diagrams/mdns.png) | 实线为查询与应答，虚线为服务信息。两行分别为独立方案 |
-| 59 | [Prosper ISD 有线与无线管理](diagrams/prosper.png) | 实线为接入关系，虚线为管理关联。学区未披露各校端口与冗余配置 |
-| 61 | [HPE Aruba VSX 双核心](diagrams/vsx.png) | 每个配线间独立聚合，蓝色与橙色分别连接两台核心，交叉处不连接 |
+| 17 | [校园角色与终端分层图](diagrams/roles.png) | 六类人员与固定设备的接入、授权和服务示例，纵线表示对应关系 |
+| 36 | [校园网络子场景树](diagrams/scenarios.png) | 四类需求、14 个子场景与对应页码 |
+| 38 | [普通教室接入与供电](diagrams/classroom.png) | 3 个接入端口与 2 个 PoE 端口，虚线为无线连接 |
+| 40 | [跨教室投屏权限](diagrams/casting.png) | 发现记录与实际连接分开控制，橙色虚线为拒绝连接 |
+| 42 | [图书馆共享打印](diagrams/printing.png) | 学生提交、馆员管理、访客隔离，橙色虚线为禁止访问 |
+| 45 | [实验室批量更新](diagrams/updates.png) | 箭头为数据方向，外网流量从 60 GB 降至约 2 GB 的模型 |
+| 51 | [食堂收银隔离](diagrams/cafeteria.png) | 收银后台与学生上网分离，橙色虚线为禁止访问 |
+| 52 | [活动板房回传](diagrams/portables.png) | 楼间光纤与无线网桥为两种备选方式，虚线为点对点无线链路 |
+| 63 | [HPE Aruba VSX 双核心](diagrams/vsx.png) | 每个配线间独立聚合，蓝色与橙色分别连接两台核心，交叉处不连接 |
+| 65 | [Cisco 与 Aruba 服务发现](diagrams/mdns.png) | 实线为查询与应答，虚线为服务信息。两行分别为独立方案 |
+| 66 | [Prosper ISD 有线与无线管理](diagrams/prosper.png) | 实线为接入关系，虚线为管理关联。学区未披露各校端口与冗余配置 |
 
 ### 公开资料与适用边界
 
-- 第 57 页依据 [Cisco Catalyst 9800 mDNS Gateway](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-1/configuration-guide/wl-26-1-cg/mdns/intro-mdns-gateway.html) 和 [ArubaOS 8 AirGroup](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Consolidated%20User%20Guide/airgroup/airgroup-solution.html)。Cisco 图示采用无线服务端，位置过滤仍可能返回有线服务。投屏权限还需由网关与接收端控制。
-- 第 59 页依据 [Juniper 的 Prosper ISD 案例，第 2 页](https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2025/prosper-independent-school-district-case-study.pdf#page=2)。管理关联不表示业务流量经过云端。
+- 第 65 页依据 [Cisco Catalyst 9800 mDNS Gateway](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-1/configuration-guide/wl-26-1-cg/mdns/intro-mdns-gateway.html) 和 [ArubaOS 8 AirGroup](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Consolidated%20User%20Guide/airgroup/airgroup-solution.html)。Cisco 图示采用无线服务端，位置过滤仍可能返回有线服务。投屏权限还需由网关与接收端控制。
+- 第 66 页依据 [Juniper 的 Prosper ISD 案例，第 2 页](https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2025/prosper-independent-school-district-case-study.pdf#page=2)。管理关联不表示业务流量经过云端。
 - 第 61 页依据 [HPE Aruba Networking 两层园区指南](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) 和 [VSX 保活说明](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/keepalive.html)。图中省略独立的三层保活路径。
