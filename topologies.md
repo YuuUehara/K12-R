@@ -4,6 +4,42 @@
 
 **本项目接线详图可作为单栋校舍“两层冗余架构”的参考模板。** 美国学区的公开招标文件中，常见将各楼层配线间（IDF）的光纤集中汇回主配线间（MDF）、校内采用两层交换以及全学区集中上网等做法。不过，本例中的“双核心堆叠、每台接入交换机双 10 GbE 上联、校内部署独立无线控制器（WLC）”属于本项目的参考设计选型；下文引用的学区公开案例仅反映文件发布时的现状或采购目标，**不能据此推算全美各类架构的实际采用比例**。
 
+## 需求汇总与校舍改造条件
+
+主稿第 21 页把教学、校务、安防和应急通信的要求与两个校舍改造案例放在一起。表内流量和功率均为演算值。学区招标文件只用于说明相应的现场条件和采购目标。
+
+| 需求来源 | 业务或现场条件 | 网络设计与验收要求 |
+| --- | --- | --- |
+| 教学与考试 | 三校同时开考，示例出口负载为下行 760 Mb/s、上行 172 Mb/s。 | 分别核算无线接入、校内上联、各校回传与共享出口。出口有余量时，单校回传仍可能不足。 |
+| 访问与安全 | 师生、访客和安防设备共用接入设施，学区负责多校运维。 | 按身份和设备用途授权。访客不能访问内部系统，网络管理入口仅向获授权的运维人员开放。 |
+| 录像与供电 | 本地录像占用校内上联。供电示例中，一组电源失效后缺少 60 W。 | 按录像存储位置核算上传带宽。按端口核对供电优先级，确认备用电源可维持的设备和时长。 |
+| 应急通信 | 学区线路中断时，学校仍需按预案广播和验卡。 | 核对校内控制器、授权记录和供电。外线电话与云服务的备用路径单独验证。 |
+| Eastmont 初中 | 9 个配线间以单模或多模光纤接回主机房。升级目标为每处至少 10 Gb/s。 | 逐段核对可用纤芯、距离、光模块与两端万兆光口。升级速率和增加第二条上联分别计算。 |
+| Austin ISD | 学区计划在每个配线间内组建独立的 REP 环网，连接同一配线间的交换机。 | 分别验证环路断线、上联中断与核心停机的影响。配线间内的环网不能替代主干冗余。 |
+
+### 万兆改造的端口与纤芯核算
+
+[Eastmont 初中光纤招标第 2 页](https://www.eastmont206.org/departments/technology/files/documents/Erate/2025/RFP%20ESD20250116-EJHS-Fiber.pdf#page=2)记录了 9 个配线间以星形布线接回主机房的现状。既有链路包含单模和多模光纤，升级目标为各配线间至少 10 Gb/s。下表按每条万兆链路使用一对纤芯、两端各一个光口演算。两种接法都要逐段核对可用纤芯、传输距离和光模块规格。
+
+| 对比条件 | 每个配线间的在用纤芯 | 每个配线间的万兆光口 | 主机房的万兆光口 |
+|---|---|---|---|
+| 每处一条上联 | 2 芯 | 1 个 | 9 个 |
+| 每处两条上联，分接两台核心 | 4 芯 | 2 个 | 18 个，每台 9 个 |
+
+实际工程还要预留备用纤芯，并检查两条链路是否共用光缆、管道或供电。采购的光缆芯数不能证明在用光口数量或两条物理路径相互独立。
+
+### 配线间内部与主干的故障范围
+
+[Austin ISD 校园交换机升级招标第 7 页](https://www.austinisd.org/sites/default/files/dept/contract-procurement/docs/goods-services/20RFP055/RFP%20-%2020RFP055%20Campus%20LAN%20Switch%20Upgrades2.pdf#page=7)提出在每个配线间内独立组建 REP 环网。环路提供的备用路径只覆盖环内连接。下面三项需要分别验证。
+
+| 故障位置 | 要核实的可用路径 |
+|---|---|
+| 配线间内部一段环路断开 | 其余交换机能否沿环内另一方向到达上联设备 |
+| 配线间到主机房的上联断开 | 能否通过另一条上联到达校内核心，剩余带宽能否承载业务 |
+| 一台核心停机 | 接入交换机能否经另一台核心到达网关、校内服务和学校路由器 |
+
+第 24 页按可用光纤、光口与故障影响范围比较 A、B、C。第 25 页按回传容量、过滤位置和出口可用性比较 D、E、F。校内的双上联不能保护学校到学区的单条线路。
+
 ![校内三种接入结构和学区三种出口模式](topology-options.png)
 
 ## 校舍布局与配线间
@@ -52,15 +88,39 @@
 - **活动板房教室与多栋分散建筑**可先评估光纤直回 MDF 的条件。按管道、防护、供电和机柜温湿度选择光缆与交换机。施工受限时可评估点对点无线网桥的视距、干扰、天气衰减及可用吞吐量。计划用作考场时，按 [T02、T03、T06](acceptance.md#联合验收清单) 验证教学、模拟交卷和回传中断预案。
 - **体育馆、礼堂与独立副楼**应按座位分布和并发负载规划 AP，再核算布线长度、端口、PoE 和单条上联故障后的容量。现有配线间无法满足要求时，再评估增设 IDF。
 
+## 学区与厂商案例归类
+
+第 32 页区分招标时的现状、规划目标和历史方案。第 33 页列出[七个厂商的学区部署与原始资料](vendor-solutions.md)。表中“未披露”表示引用材料无法确定该项。
+
+| 学校或学区 | 校内接线 | 上网出口 | 资料记录的现状与采购目标 |
+| --- | --- | --- | --- |
+| Eastmont 初中 | 星形布线 | 未披露 | 9 个配线间直回主机房。万兆为升级目标。仅凭布线无法区分 A 和 B。 |
+| Austin ISD | 招标时接近 A | 学区双线接入 | 校内中心直连接入层，拟在各配线间内建环。两条 10 Gb/s 互联网线路不足以确认双中心。 |
+| Newhall | 光纤集中回传 | D　学区集中 | 学校经广域网连接学区数据中心，专用互联网线路也在该中心终结。核心台数未披露。 |
+| Rowland | 未披露 | E　双中心 | 学区办公室与 Nogales 高中各有数据中心，各接入一条 10 Gb/s 互联网线路。 |
+| Roseville City | 未披露 | F　规划目标 | 答疑时仅两个站点有互联网专线。学区计划为每个站点配置专线，同时保留城域以太网。 |
+| Harmony 公校 | 未披露 | F　历史方案 | 2015 年运营商公告为 46 个校区分别提供专用互联网接入。当前路由和过滤方式未披露。 |
+
+| 厂商与学区图页 | 校内接线 | 上网出口 | 可以确认的设备和连接 |
+| --- | --- | --- | --- |
+| Cisco · West Ada　34 | 核心与接入已知，冗余方式未披露 | 双中心，出口数未披露 | 光纤广域网连接两座数据中心，经网关访问云应用。 |
+| Aruba · Pflugerville　35 | 校园交换层级未披露 | 未披露 | CX 10000 用于数据中心，不能据此确定学校上网路径。 |
+| Juniper · Dalton　36 | C　独立汇聚层 | 未披露 | 核心 EX4600、汇聚 EX4300、接入 EX3400。 |
+| Extreme · Green Bay　37 | 逻辑分区已知，层级未披露 | 未披露 | Extreme Fabric 划分网络，准入系统控制资源访问。 |
+| RUCKUS · St. Martin　38 | 有校级汇聚，校内层数未披露 | 双中心，出口数未披露 | 城域光纤连接学校与两座数据中心，未确认两处均可上网。 |
+| UniFi · Lakeland　39 | 接近 B，双核心 | 网关位置未细分 | 配线间连接核心，未确认每台接入交换机均双上联。 |
+| Fortinet · Encinitas　40 | 交换层级未披露 | 未披露 | FortiGate 管理交换和无线设备，集中管理不能确定出口位置。 |
+
 ## 公开案例与证据边界
 
 下表列出参考过的美国学区公开资料，同时明确每份材料**能证明什么**和**不能过度推断什么**：
 
 | 公开材料 | 能支持的判断 | 不能据此推断的结论 |
 |---|---|---|
-| [Eastmont School District · EJHS 光纤招标（第 2 页）](https://www.eastmont206.org/departments/technology/files/documents/Erate/2023/RFP%20ESD20230213-EJHS-Fiber.pdf#page=2) | 该校初中部现网已有 9 个 IDF 呈星形汇回 MDF，本次升级目标是每个 IDF 至少具备 10 Gb/s 主干能力 | 采购升级目标不能证明现网每台交换机当时已配置双 10 GbE 上联 |
-| [Austin ISD · 20RFP055（第 7 页）](https://www.austinisd.org/sites/default/files/dept/contract-procurement/docs/goods-services/20RFP055/RFP%20-%2020RFP055%20Campus%20LAN%20Switch%20Upgrades2.pdf#page=7) | 校内 MDF 分布交换机直接连接各 IDF 接入设备；拟议升级方案中还采用了 IDF 内部环形互联 | 同样是两层架构，不代表所有接入交换机都直接双上联至核心 |
+| [Eastmont School District · EJHS 光纤招标（第 2 页）](https://www.eastmont206.org/departments/technology/files/documents/Erate/2025/RFP%20ESD20250116-EJHS-Fiber.pdf#page=2) | 该校初中部现网已有 9 个 IDF 呈星形汇回 MDF，本次升级目标是每个 IDF 至少具备 10 Gb/s 主干能力 | 采购升级目标不能证明现网每台交换机当时已配置双 10 GbE 上联 |
+| [Austin ISD · 20RFP055（第 7 页）](https://www.austinisd.org/sites/default/files/dept/contract-procurement/docs/goods-services/20RFP055/RFP%20-%2020RFP055%20Campus%20LAN%20Switch%20Upgrades2.pdf#page=7) | 校内 MDF 分布交换机直接连接各 IDF 接入设备；拟议升级方案中还采用了 IDF 内部环形互联 | 各配线间内的环网不能证明主干双上联。学区的两条 10 Gb/s 互联网线路也不能证明有两个出口中心 |
 | [HPE Aruba Networking · LAN Topologies](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) | 光纤集中回传场景适合两层架构；指南展示了冗余核心配合 MLAG 的做法，也界定了何时需要增加汇聚层 | 厂商通用设计指南不能证明某种拓扑在美国学校的实际普及率 |
 | [Newhall School District · RFP 22-01（正文第 4 页起，PDF 第 5 页）](https://publicdata.usac.org/SL/Prd/Form470/350360/220021723/RFP%2022.01%20WAN%20and%20Internet%20Access.pdf#page=5) | 校内 IDF 光纤汇回 MDF，各校通过 WAN 汇聚至学区数据中心，专用互联网出口也终结在该中心 | 无法据此判断每所学校内部防火墙、无线控制器和本地服务器的部署方式 |
 | [Rowland Unified School District · FY2025（Exhibit A，PDF 第 10 页）](https://www.rowlandschools.org/ourpages/users/cmartinez/Rev_%205%20WAN%20RFP%20FY2025_Final.pdf#page=10) | 学区办公室和 Nogales 高中各设有一处数据中心和互联网出口，校际通过城域以太网互联 | 拥有两个互联网出口不保证每栋校舍都有独立双物理路由，也不能证明会话可无损切换 |
 | [Harmony Public Schools · 2015 年运营商公告](https://newswire.telecomramblings.com/2015/09/time-warner-cable-business-class-internet-connects-harmony-public-schools/) | 运营商公布了面向得州 46 个特许学校校区的逐校专用互联网接入方案，可作为方案 F 的历史参考案例 | 商业公告未披露完整路由与内容过滤细节，也不代表该校当前最新部署 |
+| [Roseville City School District · RFP 26-914 答疑（第 3–4 页）](https://www.rcsdk8.org/sites/main/files/file-attachments/rfp26-914_-_sd-wan_router_gateway_solution_-_questions_1.pdf?1764636981#page=3) | 当时只有两个站点有互联网专线。学区计划保留城域以太网并向各站点提供专线，目标接近方案 F | 不能把采购目标当作各校已经启用本地出口的证据 |
