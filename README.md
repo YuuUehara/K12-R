@@ -10,7 +10,9 @@
 
 第 24 页的[业务分类树](diagrams/business.png)把教学与考试、校务与接待、安防与通信、网络运维四类业务与用户角色、终端和主要网络需求对应起来。点击九项业务的名称，可跳到第四章的相应分析页。
 
-第 36 页是子场景树，点击场景名称可跳到相应页面。第 57 页汇总设备分工，第 58–61 页列出各区域的设备、职责和型号示例。
+第 36 页的[子场景树](diagrams/scenarios.png)按现场条件划分 14 个场景。中央节点链接到第 37 页的[关联总图](diagrams/campus-scenes.png)，两侧的场景名称直达对应简图。第四章说明业务完成标准与资源需求，第五章展示现场接线、流量路径与故障影响。
+
+第 57 页先给出总体参考方案。学校采用双核心直连接入交换机，学区统一管理出口与跨校策略。第 58–61 页列出各层设备、职责和型号，第 62–70 页对照公开方案与授权条件。各案例独立引用。
 
 **配套材料**：[宽屏全图 SVG](k12-overview.svg) · [高清 PNG](k12-overview.png) · [分层设备与职责](equipment.md) · [设备表 CSV](equipment.csv)
 
@@ -256,25 +258,34 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 
 ## 角色、业务与拓扑图索引
 
-主稿中的角色分层图、业务分类树、子场景树和九张拓扑图均可在 PowerPoint 中编辑。下列 PNG 仅保留图形和图内文字，业务分类树尺寸为 2784 × 1125，其他图为 2784 × 816。第 38–52 页所列六张图为场景模型，第 63、65、66 页的三张图按公开资料简化。
+主稿中的角色分层图、业务分类树、子场景树和网络简图均可在 PowerPoint 中编辑。下列 PNG 仅保留图形和图内文字，业务分类树尺寸为 2784 × 1125，其他图为 2784 × 816。第 37 页为关联总图，第 38–56 页所列 14 张图为场景模型，第 63、65、66 页的三张图按公开资料简化。
 
 | 主稿页码 | 宽屏 PNG | 图示范围 |
 |---|---|---|
 | 17 | [校园角色与终端分层图](diagrams/roles.png) | 六类人员与固定设备的接入、授权和服务示例，纵线表示对应关系 |
 | 24 | [校园业务分类树](diagrams/business.png) | 四类业务、九项典型业务及其用户角色、终端和网络需求 |
-| 36 | [校园网络子场景树](diagrams/scenarios.png) | 四类需求、14 个子场景与对应页码 |
+| 36 | [校园网络子场景树](diagrams/scenarios.png) | 14 个子场景，中央节点链接至关联总图 |
+| 37 | [校园子场景关联总图](diagrams/campus-scenes.png) | 教学区、公共场所和远端设施共用双核心与学区出口 |
 | 38 | [普通教室接入与供电](diagrams/classroom.png) | 3 个接入端口与 2 个 PoE 端口，虚线为无线连接 |
 | 40 | [跨教室投屏权限](diagrams/casting.png) | 发现记录与实际连接分开控制，橙色虚线为拒绝连接 |
 | 42 | [图书馆共享打印](diagrams/printing.png) | 学生提交、馆员管理、访客隔离，橙色虚线为禁止访问 |
+| 43 | [共享平板换班](diagrams/tablets.png) | 作业保存和账号登录共用无线接入与出口 |
+| 44 | [新机注册](diagrams/enrollment.png) | 同一台设备在注册前后分别进入受限网络和学生网 |
 | 45 | [实验室批量更新](diagrams/updates.png) | 箭头为数据方向，外网流量从 60 GB 降至约 2 GB 的模型 |
+| 47 | [开放日访客](diagrams/guest.png) | 同一接入点连接不同网段，访客不能连接校内打印服务 |
+| 48 | [礼堂家长会](diagrams/auditorium.png) | 讲台使用网线，观众席通过无线接入，两者共用上联 |
+| 49 | [体育馆活动](diagrams/gym.png) | 比赛日看台与考试日场地中央的接入位置 |
 | 51 | [食堂收银隔离](diagrams/cafeteria.png) | 收银后台与学生上网分离，橙色虚线为禁止访问 |
 | 52 | [活动板房回传](diagrams/portables.png) | 楼间光纤与无线网桥为两种备选方式，虚线为点对点无线链路 |
+| 54 | [停车场安防](diagrams/outdoor.png) | 室外机柜本地供电，光纤回传视频 |
+| 55 | [电话移位](diagrams/phone.png) | 分机移位前后的交换机端口和房间位置记录 |
+| 56 | [校内停电](diagrams/backup-power.png) | 配线间和主机房的两处备用电源及电话外呼路径 |
 | 63 | [HPE Aruba VSX 双核心](diagrams/vsx.png) | 每个配线间独立聚合，蓝色与橙色分别连接两台核心，交叉处不连接 |
 | 65 | [Cisco 与 Aruba 服务发现](diagrams/mdns.png) | 实线为查询与应答，虚线为服务信息。两行分别为独立方案 |
 | 66 | [Prosper ISD 有线与无线管理](diagrams/prosper.png) | 实线为接入关系，虚线为管理关联。学区未披露各校端口与冗余配置 |
 
 ### 公开资料与适用边界
 
+- 第 63 页依据 [HPE Aruba Networking 两层园区指南](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) 和 [VSX 保活说明](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/keepalive.html)。图中省略独立的三层保活路径。
 - 第 65 页依据 [Cisco Catalyst 9800 mDNS Gateway](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-1/configuration-guide/wl-26-1-cg/mdns/intro-mdns-gateway.html) 和 [ArubaOS 8 AirGroup](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Consolidated%20User%20Guide/airgroup/airgroup-solution.html)。Cisco 图示采用无线服务端，位置过滤仍可能返回有线服务。投屏权限还需由网关与接收端控制。
 - 第 66 页依据 [Juniper 的 Prosper ISD 案例，第 2 页](https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2025/prosper-independent-school-district-case-study.pdf#page=2)。管理关联不表示业务流量经过云端。
-- 第 61 页依据 [HPE Aruba Networking 两层园区指南](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) 和 [VSX 保活说明](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/keepalive.html)。图中省略独立的三层保活路径。
