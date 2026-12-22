@@ -12,7 +12,7 @@
 
 第 36 页的[子场景树](diagrams/scenarios.png)按现场条件划分 14 个场景。中央节点链接到第 37 页的[关联总图](diagrams/campus-scenes.png)，两侧的场景名称直达对应简图。第四章说明业务完成标准与资源需求，第五章展示现场接线、流量路径与故障影响。
 
-第 57 页先给出总体参考方案。学校采用双核心直连接入交换机，学区统一管理出口与跨校策略。第 58–61 页列出各层设备、职责和型号，第 62–70 页对照公开方案与授权条件。各案例独立引用。
+第 57–63 页依次展示[七个美国学区的厂商方案拓扑](vendor-solutions.md)。第 64–67 页按网络层级对照设备型号与职责。第 68 页区分在用设备与招标参考型号，第 69–70 页对照授权条件和各学区的部署差异。另附[分层设备对照 CSV](vendor-equipment.csv)，可按方案、学区、层级和资料类型筛选。
 
 **配套材料**：[宽屏全图 SVG](k12-overview.svg) · [高清 PNG](k12-overview.png) · [分层设备与职责](equipment.md) · [设备表 CSV](equipment.csv)
 
@@ -226,7 +226,7 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 
 除基础教学与考试外，美国 K–12 校园调研中还有四类高频需求直接影响方案选型：
 
-- **少人手多校运维（Lean IT）**：中小学习区常由 2–5 名 IT 人员管理多所学校，暑期集中换新窗口短，要求云端模板化配置、无现场工程师 ZTP 换机以及面向一线服务台的直观故障归因。
+- **少人手多校运维（Lean IT）**：中小学区常由 2–5 名 IT 人员管理多所学校，暑期集中换新窗口短，要求云端模板化配置、无现场工程师 ZTP 换机以及面向一线服务台的直观故障归因。
 - **新型校园 IoT / OT 哑终端管理**：电子烟传感器（Vape Sensors）、楼宇温控（HVAC）、无线门锁及户外接送区终端普遍不支持 802.1X，需要接入侧支持**自动指纹识别（IoT Profiling）与动态微隔离**，替代易过时的手工 MAC 白名单。
 - **防勒索软件横向移动**：网络准入需与 Google Workspace、Microsoft Entra ID 等教育身份源联动，收紧教室/办公网到校务系统与备份的东西向访问，并支持异常终端自动隔离。
 - **Wi-Fi 6E/7 与 mGig 换代边界**：在 FY2026–2030 周期内，优先在高密场馆、实验室与 Cat6/6A 新建校舍部署 mGig（2.5G/5G）+ PoE++ + Wi-Fi 6E/7；对 Cat5e 老校舍与尚未普及 6 GHz 的存量教室，1G + Wi-Fi 6 往往更具预算效率。
@@ -258,7 +258,7 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 
 ## 角色、业务与拓扑图索引
 
-主稿中的角色分层图、业务分类树、子场景树和网络简图均可在 PowerPoint 中编辑。下列 PNG 仅保留图形和图内文字，业务分类树尺寸为 2784 × 1125，其他图为 2784 × 816。第 37 页为关联总图，第 38–56 页所列 14 张图为场景模型，第 63、65、66 页的三张图按公开资料简化。
+主稿中的角色分层图、业务分类树、子场景树和网络简图均可在 PowerPoint 中编辑。下列 PNG 仅保留图形和图内文字，业务分类树尺寸为 2784 × 1125，其他图为 2784 × 816。第 37 页为关联总图，第 38–56 页所列 14 张图为场景模型，第 57–63 页的七张图根据厂商公开的学区案例重绘。
 
 | 主稿页码 | 宽屏 PNG | 图示范围 |
 |---|---|---|
@@ -280,12 +280,18 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 | 54 | [停车场安防](diagrams/outdoor.png) | 室外机柜本地供电，光纤回传视频 |
 | 55 | [电话移位](diagrams/phone.png) | 分机移位前后的交换机端口和房间位置记录 |
 | 56 | [校内停电](diagrams/backup-power.png) | 配线间和主机房的两处备用电源及电话外呼路径 |
-| 63 | [HPE Aruba VSX 双核心](diagrams/vsx.png) | 每个配线间独立聚合，蓝色与橙色分别连接两台核心，交叉处不连接 |
-| 65 | [Cisco 与 Aruba 服务发现](diagrams/mdns.png) | 实线为查询与应答，虚线为服务信息。两行分别为独立方案 |
-| 66 | [Prosper ISD 有线与无线管理](diagrams/prosper.png) | 实线为接入关系，虚线为管理关联。学区未披露各校端口与冗余配置 |
+| 57 | [Cisco · West Ada](diagrams/west-ada.png) | Catalyst 核心与 Meraki 接入层，分阶段迁移管理平台 |
+| 58 | [HPE Aruba · Pflugerville ISD](diagrams/pflugerville.png) | CX 交换网络与 ClearPass 准入，数据中心采用 CX 10000 |
+| 59 | [Juniper Mist · Dalton Public Schools](diagrams/dalton.png) | EX4600、EX4300 和 EX3400 分担核心、汇聚和接入职责 |
+| 60 | [Extreme Networks · Green Bay Area](diagrams/green-bay.png) | Extreme Fabric 划分访问范围，NAC 控制设备准入 |
+| 61 | [RUCKUS · St. Martin Parish](diagrams/st-martin.png) | 校内汇聚、城域光纤和双数据中心，RUCKUS One 统一管理 |
+| 62 | [Ubiquiti UniFi · Lakeland](diagrams/lakeland.png) | EFG 网关和双核心连接配线间，教学与安防共用网络 |
+| 63 | [Fortinet · Encinitas Union](diagrams/encinitas.png) | FortiGate 管理有线、无线设备，FortiVoice 提供语音服务 |
 
-### 公开资料与适用边界
+### 补充图与参考资料
 
-- 第 63 页依据 [HPE Aruba Networking 两层园区指南](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) 和 [VSX 保活说明](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/keepalive.html)。图中省略独立的三层保活路径。
-- 第 65 页依据 [Cisco Catalyst 9800 mDNS Gateway](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-1/configuration-guide/wl-26-1-cg/mdns/intro-mdns-gateway.html) 和 [ArubaOS 8 AirGroup](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Consolidated%20User%20Guide/airgroup/airgroup-solution.html)。Cisco 图示采用无线服务端，位置过滤仍可能返回有线服务。投屏权限还需由网关与接收端控制。
-- 第 66 页依据 [Juniper 的 Prosper ISD 案例，第 2 页](https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2025/prosper-independent-school-district-case-study.pdf#page=2)。管理关联不表示业务流量经过云端。
+下列三张图单独保留，供查阅双核心接线、服务发现和其他学区的管理方式。
+
+- [HPE Aruba VSX 双核心](diagrams/vsx.png)依据 [HPE Aruba Networking 两层园区指南](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) 和 [VSX 保活说明](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/keepalive.html)。图中省略独立的三层保活路径。
+- [Cisco 与 Aruba 服务发现](diagrams/mdns.png)依据 [Cisco Catalyst 9800 mDNS Gateway](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/26-1/configuration-guide/wl-26-1-cg/mdns/intro-mdns-gateway.html) 和 [ArubaOS 8 AirGroup](https://arubanetworking.hpe.com/techdocs/ArubaOS/oxygen/AOS-8%20Consolidated%20User%20Guide/airgroup/airgroup-solution.html)。Cisco 图示采用无线服务端，位置过滤仍可能返回有线服务。投屏权限还需由网关与接收端控制。
+- [Prosper ISD 有线与无线管理](diagrams/prosper.png)依据 [Juniper 的 Prosper ISD 案例，第 2 页](https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2025/prosper-independent-school-district-case-study.pdf#page=2)。管理关联不表示业务流量经过云端。
