@@ -1,19 +1,19 @@
 # K12-R · 美国 K–12 校园网络系统需求与参考架构
 
-本调研面向美国公立学校与学区，按用户、业务和校舍条件归纳网络设备、软件功能、容量与拓扑选择。数字分为公开设备清单、招标需求和工程算例。
+本调研面向美国公立学校与学区，按用户、业务和校舍条件归纳网络设备、软件功能、容量与拓扑选择。数字分为公开设备清单、招标需求和工程算例。无线接入点统一简称 AP。
 
-[主稿 PDF（62 页）](K12-R.pdf) · [PowerPoint 与讲解备注](K12-R.pptx) · [产品功能与供电规格](product-requirements.md) · [逐校测算](school-model.md) · [离线计算器](school-model.html)（下载后打开）
+[主稿 PDF（59 页）](K12-R.pdf) · [PowerPoint 与讲解备注](K12-R.pptx) · [产品功能与供电规格](product-requirements.md) · [逐校测算](school-model.md) · [离线计算器](school-model.html)（下载后打开）
 
 | 章节 | 页码 | 技术调研内容 |
 |---|---|---|
 | 01 场景定义与边界把握 | 2–7 | [学段、单校与学区规模](scale.md)、网络管理和数据权限 |
-| 02 典型用户角色与对应终端 | 8–14 | [用户角色及终端](diagrams/roles.png)、接入方式与访问权限 |
-| 03 典型业务分析 | 15–25 | 并发流量、无线容量、供电等级与[既有校舍约束](topologies.md#需求汇总与校舍改造条件) |
-| 04 典型拓扑分析与实例归类 | 26–42 | [校内及出口拓扑](topologies.md)、[单校设备数与端口分配](school-model.md)、总图及案例归类 |
-| 05 已知解决方案对照 | 43–57 | [七个厂商案例](vendor-solutions.md)、[分层设备与型号](vendor-equipment.csv)、转发、准入与授权 |
-| 06 网络系统能力需求归纳 | 58–62 | [设备容量](equipment.md#分层设备容量核算)、[产品功能与适用条件](product-requirements.md) |
+| 02 典型用户角色与对应终端 | 8–12 | [用户角色及终端](diagrams/roles.png)、接入方式与访问权限 |
+| 03 典型业务分析 | 13–22 | 并发流量、无线容量、供电等级与[既有校舍约束](topologies.md#需求汇总与校舍改造条件) |
+| 04 典型拓扑分析与实例归类 | 23–39 | [校内及出口拓扑](topologies.md)、[单校设备数与端口分配](school-model.md)、总图及案例归类 |
+| 05 已知解决方案对照 | 40–54 | [七个厂商案例](vendor-solutions.md)、[分层设备与型号](vendor-equipment.csv)、转发、准入与授权 |
+| 06 网络系统能力需求归纳 | 55–59 | [设备容量](equipment.md#分层设备容量核算)、[产品功能与适用条件](product-requirements.md) |
 
-**单校测算**　Claymont 高中招标列出 16 台接入交换机，另有 1 台核心。第 31–34 页按各机房的实际或假设端口与功率需求取整。三档样本合并端口计算的下限为 7、10、26 台，示例分布下分别需 10、12、36 台。原始人数及教室清单见 [scale.csv](scale.csv)。
+**单校测算**　Claymont 高中招标列出 16 台接入交换机，另有 1 台核心。第 28–31 页按各机房的实际或假设端口与功率需求取整。三档样本合并端口计算的下限为 7、10、26 台，示例分布下分别需 10、12、36 台。原始人数及教室清单见 [scale.csv](scale.csv)。
 
 [宽屏全图 SVG](k12-overview.svg) · [分层设备表](equipment.md) · [设备表 CSV](equipment.csv) · [配套图索引](#角色业务与拓扑图索引)
 
@@ -24,7 +24,7 @@
 | 系统能力 | 业务要求 | 设计依据 | 关键架构与边界要求 |
 | --- | --- | --- | --- |
 | 有线接入 | 固定设备联网与供电 | 点位清单、端口速率与供电等级 | 按机房统计接通端口、保留容量与供电预算。电源降级时优先保障电话和安防。 |
-| 无线接入 | 师生集中登录与移动 | 座位、并发人数和现场信道条件 | 高密考场与普通教室按并发终端与信道条件差异布点，避免单 AP 过载。 |
+| 无线接入 | 师生集中登录与移动 | 座位、并发人数和现场信道条件 | 高密考场与普通教室按并发终端与信道条件差异布点，避免单台 AP 过载。 |
 | 校内主干 | 教学与录像共用上联 | 光纤终点、核心与上联冗余 | 按教学与录像并发流量核算上联，在单链路故障时为关键业务保留带宽。 |
 | 校际互联与出口 | 多校同时访问云应用 | 各校回传与过滤后的出口容量 | 兼顾单校回传与共享出口总容量，明确内容过滤执行位置与主备切换一致性。 |
 | 基础服务与准入 | 终端取得地址并按身份访问 | 认证、地址分配和域名解析的位置 | 认证、地址与解析服务避免单点失效；访客与未知设备严禁触达校务和管理接口。 |
@@ -33,7 +33,7 @@
 
 ## 校内接线与出口选择
 
-**这所高中采用两层校园网，各校通过学区统一上网。** 各区配线间（IDF）的光纤都能直达学校主机房（MDF）。主机房的两台核心交换机负责汇集各区流量，并在网段之间转发数据，因此本例没有另设汇聚交换机。图中三个配线间、每处两条 10 Gb/s 线路和每间教室一台无线接入点（AP）均为示例。
+**这所高中采用两层校园网，各校通过学区统一上网。** 各区配线间（IDF）的光纤都能直达学校主机房（MDF）。主机房的两台核心交换机负责汇集各区流量，并在网段之间转发数据，因此本例没有另设汇聚交换机。图中三个配线间、每处两条 10 Gb/s 线路和每间教室一台 AP 均为示例。
 
 ![三种校内结构与三种学区出口模式](topology-options.png)
 
@@ -106,7 +106,7 @@
 
 ![师生、行政、访客、安防、语音与运维的典型访问路径](diagrams/logical-access.png)
 
-第 35 页说明设备的物理连接，第 36 页按列说明访问路径。图中只列出各类终端的一项操作。身份认证、取址和域名解析等依赖服务按需开放。
+第 32 页说明设备的物理连接，第 33 页按列说明访问路径。图中只列出各类终端的一项操作。身份认证、取址和域名解析等依赖服务按需开放。
 
 | VLAN | 用途 | 访问控制原则 |
 |---|---|---|
@@ -160,21 +160,21 @@
 | 主稿页码 | 配套图 | 图示范围 |
 |---|---|---|
 | 8 | [校园角色与终端分层图](diagrams/roles.png) | 六类人员与固定设备的接入、授权和服务示例，纵线表示对应关系 |
-| 35 | [单栋高中网络总图](k12-overview.png) | 学区出口、双核心与各区接入设备 |
-| 36 | [校园逻辑访问路径](diagrams/logical-access.png) | 终端、网段、网关、业务与操作权限 |
-| 37 | [教学区、公共场馆与远端设施的接入分图](diagrams/campus-scenes.png) | 教学区、公共场所和远端设施共用双核心与学区出口 |
-| 38 | [三个配线间的双上联](k12-campus.png) | 接入交换机分别连接两台核心交换机 |
-| 43 | [Cisco · West Ada](diagrams/west-ada.png) | Catalyst 核心与 Meraki 接入层，分阶段迁移管理平台 |
-| 44 | [HPE Aruba · Pflugerville ISD](diagrams/pflugerville.png) | CX 交换网络与 ClearPass 准入，数据中心采用 CX 10000 |
-| 45 | [Juniper Mist · Dalton Public Schools](diagrams/dalton.png) | EX4600、EX4300 和 EX3400 分担核心、汇聚和接入职责 |
-| 46 | [Extreme Networks · Green Bay Area](diagrams/green-bay.png) | Extreme Fabric 划分访问范围，NAC 控制设备准入 |
-| 47 | [RUCKUS · St. Martin Parish](diagrams/st-martin.png) | 校内汇聚、城域光纤和双数据中心，RUCKUS One 统一管理 |
-| 48 | [Ubiquiti UniFi · Lakeland](diagrams/lakeland.png) | EFG 网关和双核心连接配线间，教学与安防共用网络 |
-| 49 | [Fortinet · Encinitas Union](diagrams/encinitas.png) | FortiGate 管理有线、无线设备，FortiVoice 提供语音服务 |
+| 32 | [单栋高中网络总图](k12-overview.png) | 学区出口、双核心与各区接入设备 |
+| 33 | [校园逻辑访问路径](diagrams/logical-access.png) | 终端、网段、网关、业务与操作权限 |
+| 34 | [教学区、公共场馆与远端设施的接入分图](diagrams/campus-scenes.png) | 教学区、公共场所和远端设施共用双核心与学区出口 |
+| 35 | [三个配线间的双上联](k12-campus.png) | 接入交换机分别连接两台核心交换机 |
+| 40 | [Cisco · West Ada](diagrams/west-ada.png) | Catalyst 核心与 Meraki 接入层，分阶段迁移管理平台 |
+| 41 | [HPE Aruba · Pflugerville ISD](diagrams/pflugerville.png) | CX 交换网络与 ClearPass 准入，数据中心采用 CX 10000 |
+| 42 | [Juniper Mist · Dalton Public Schools](diagrams/dalton.png) | EX4600、EX4300 和 EX3400 分担核心、汇聚和接入职责 |
+| 43 | [Extreme Networks · Green Bay Area](diagrams/green-bay.png) | Extreme Fabric 划分访问范围，NAC 控制设备准入 |
+| 44 | [RUCKUS · St. Martin Parish](diagrams/st-martin.png) | 校内汇聚、城域光纤和双数据中心，RUCKUS One 统一管理 |
+| 45 | [Ubiquiti UniFi · Lakeland](diagrams/lakeland.png) | EFG 网关和双核心连接配线间，教学与安防共用网络 |
+| 46 | [Fortinet · Encinitas Union](diagrams/encinitas.png) | FortiGate 管理有线、无线设备，FortiVoice 提供语音服务 |
 
 ### 业务补充简图
 
-[校园业务分类树](diagrams/business.png)和以下 14 张简图供单独查阅，按使用地点或操作列举业务细节。主稿第 15 页按网络需求归纳业务，后续按校内接线和出口位置选择拓扑。
+[校园业务分类树](diagrams/business.png)和以下 14 张简图供单独查阅，按使用地点或操作列举业务细节。主稿第 13 页按网络需求归纳业务，后续按校内接线和出口位置选择拓扑。
 
 | 简图 | 说明 |
 |---|---|
@@ -184,7 +184,7 @@
 | [共享平板换班](diagrams/tablets.png) | 作业保存和账号登录共用无线接入与出口 |
 | [新机注册](diagrams/enrollment.png) | 同一台设备在注册前后分别进入受限网络和学生网 |
 | [实验室批量更新](diagrams/updates.png) | 箭头为数据方向，外网流量从 60 GB 降至约 2 GB 的模型 |
-| [开放日访客](diagrams/guest.png) | 同一接入点连接不同网段，访客不能连接校内打印服务 |
+| [开放日访客](diagrams/guest.png) | 同一 AP 连接不同网段，访客不能连接校内打印服务 |
 | [礼堂家长会](diagrams/auditorium.png) | 讲台使用网线，观众席通过无线接入，两者共用上联 |
 | [体育馆活动](diagrams/gym.png) | 比赛日看台与考试日场地中央的接入位置 |
 | [食堂收银隔离](diagrams/cafeteria.png) | 收银后台与学生上网分离，橙色虚线为禁止访问 |
