@@ -2,16 +2,20 @@
 
 本调研以美国公立学校及所属学区为对象。先核对在校人数、设备清单和业务流量，再结合既有校舍布线选择接入、主干与出口方案，最后归纳各层设备能力和验证方法。单栋高中的 B + D 接线是设计示例。
 
-[在线预览 PDF（59 页）](K12-R.pdf) · [PowerPoint 源文件（含逐页讲解备注）](K12-R.pptx) · [规模数据与原始出处](scale.md) · [数据表 CSV](scale.csv)
+[在线预览 PDF（64 页）](K12-R.pdf) · [PowerPoint 源文件（含逐页讲解备注）](K12-R.pptx) · [规模数据与原始出处](scale.md) · [数据表 CSV](scale.csv)
+
+[单校资源模型与 25 校明细](school-model.md) · [离线计算器](school-model.html)（下载后在浏览器打开）
+
+第 6 页按在校人数划分规模。第 33–36 页用学校公布的教室数测算接入点、配线间、交换机及 PoE 预算，并按光纤路径和停机要求选择校内拓扑。
 
 | 章节 | 页码 | 主要内容 |
 |---|---|---|
-| 01 场景定义与边界把握 | 2–9 | [学校与设备规模](scale.md)、学校和学区职责、学生隐私、资助与采购边界 |
-| 02 典型用户角色与对应终端 | 10–16 | [角色分层图](diagrams/roles.png)、人员和设备接入、网段与应用授权 |
-| 03 典型业务分析 | 17–27 | 流量去向、教学与考试、[无线容量与供电](scale.md#无线接入与供电)、访问权限、应急通信和[校舍改造约束](topologies.md#需求汇总与校舍改造条件) |
-| 04 典型拓扑分析与实例归类 | 28–40 | [六项选型条件](topologies.md#校内接线与上网出口的六项选型条件)、A–F 代表性方案、[物理总图](k12-overview.png)、[访问路径图](diagrams/logical-access.png)、光口核算与案例归类 |
-| 05 已知解决方案对照 | 41–54 | 第 41–47 页对照[七个学区部署](vendor-solutions.md)，第 48–52 页列出设备与职责，第 53–54 页比较授权和部署差异 |
-| 06 网络系统能力需求归纳 | 55–59 | [系统能力与优先级](#系统能力与实施优先级)、[设备容量](equipment.md#分层设备容量核算)、[软件与验收](acceptance.md#网络软件功能与验证方法) |
+| 01 场景定义与边界把握 | 2–10 | [学校与设备规模](scale.md)、学校和学区职责、学生隐私、资助与采购边界 |
+| 02 典型用户角色与对应终端 | 11–17 | [角色分层图](diagrams/roles.png)、人员和设备接入、网段与应用授权 |
+| 03 典型业务分析 | 18–28 | 流量去向、教学与考试、[无线容量与供电](scale.md#无线接入与供电)、访问权限、应急通信和[校舍改造约束](topologies.md#需求汇总与校舍改造条件) |
+| 04 典型拓扑分析与实例归类 | 29–45 | [六项选型条件](topologies.md#校内接线与上网出口的六项选型条件)、A–F 代表性方案、[单校资源测算](school-model.md)、[物理总图](k12-overview.png)、[访问路径图](diagrams/logical-access.png)、光口核算与案例归类 |
+| 05 已知解决方案对照 | 46–59 | 第 46–52 页对照[七个学区部署](vendor-solutions.md)，第 53–57 页列出设备与职责，第 58–59 页比较授权和部署差异 |
+| 06 网络系统能力需求归纳 | 60–64 | [系统能力与优先级](#系统能力与实施优先级)、[设备容量](equipment.md#分层设备容量核算)、[软件与验收](acceptance.md#网络软件功能与验证方法) |
 
 [分层设备对照 CSV](vendor-equipment.csv) 可按方案、学区、层级和资料类型筛选。
 
@@ -190,7 +194,7 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 
 ![师生、行政、访客、安防、语音与运维的典型访问路径](diagrams/logical-access.png)
 
-第 32 页说明设备的物理连接，第 33 页按列说明访问路径。图中只列出各类终端的一项操作。身份认证、取址和域名解析等依赖服务按需开放。
+第 37 页说明设备的物理连接，第 38 页按列说明访问路径。图中只列出各类终端的一项操作。身份认证、取址和域名解析等依赖服务按需开放。
 
 | VLAN | 用途 | 访问控制原则 |
 |---|---|---|
@@ -277,22 +281,22 @@ PoE 预算按供电端（PSE）为各端口预留的功率逐台核算。以一�
 
 | 主稿页码 | 配套图 | 图示范围 |
 |---|---|---|
-| 10 | [校园角色与终端分层图](diagrams/roles.png) | 六类人员与固定设备的接入、授权和服务示例，纵线表示对应关系 |
-| 32 | [单栋高中网络总图](k12-overview.png) | 学区出口、双核心与各区接入设备 |
-| 33 | [校园逻辑访问路径](diagrams/logical-access.png) | 终端、网段、网关、业务与操作权限 |
-| 34 | [教学区、公共场馆与远端设施的接入分图](diagrams/campus-scenes.png) | 教学区、公共场所和远端设施共用双核心与学区出口 |
-| 35 | [三个配线间的双上联](k12-campus.png) | 接入交换机分别连接两台核心交换机 |
-| 41 | [Cisco · West Ada](diagrams/west-ada.png) | Catalyst 核心与 Meraki 接入层，分阶段迁移管理平台 |
-| 42 | [HPE Aruba · Pflugerville ISD](diagrams/pflugerville.png) | CX 交换网络与 ClearPass 准入，数据中心采用 CX 10000 |
-| 43 | [Juniper Mist · Dalton Public Schools](diagrams/dalton.png) | EX4600、EX4300 和 EX3400 分担核心、汇聚和接入职责 |
-| 44 | [Extreme Networks · Green Bay Area](diagrams/green-bay.png) | Extreme Fabric 划分访问范围，NAC 控制设备准入 |
-| 45 | [RUCKUS · St. Martin Parish](diagrams/st-martin.png) | 校内汇聚、城域光纤和双数据中心，RUCKUS One 统一管理 |
-| 46 | [Ubiquiti UniFi · Lakeland](diagrams/lakeland.png) | EFG 网关和双核心连接配线间，教学与安防共用网络 |
-| 47 | [Fortinet · Encinitas Union](diagrams/encinitas.png) | FortiGate 管理有线、无线设备，FortiVoice 提供语音服务 |
+| 11 | [校园角色与终端分层图](diagrams/roles.png) | 六类人员与固定设备的接入、授权和服务示例，纵线表示对应关系 |
+| 37 | [单栋高中网络总图](k12-overview.png) | 学区出口、双核心与各区接入设备 |
+| 38 | [校园逻辑访问路径](diagrams/logical-access.png) | 终端、网段、网关、业务与操作权限 |
+| 39 | [教学区、公共场馆与远端设施的接入分图](diagrams/campus-scenes.png) | 教学区、公共场所和远端设施共用双核心与学区出口 |
+| 40 | [三个配线间的双上联](k12-campus.png) | 接入交换机分别连接两台核心交换机 |
+| 46 | [Cisco · West Ada](diagrams/west-ada.png) | Catalyst 核心与 Meraki 接入层，分阶段迁移管理平台 |
+| 47 | [HPE Aruba · Pflugerville ISD](diagrams/pflugerville.png) | CX 交换网络与 ClearPass 准入，数据中心采用 CX 10000 |
+| 48 | [Juniper Mist · Dalton Public Schools](diagrams/dalton.png) | EX4600、EX4300 和 EX3400 分担核心、汇聚和接入职责 |
+| 49 | [Extreme Networks · Green Bay Area](diagrams/green-bay.png) | Extreme Fabric 划分访问范围，NAC 控制设备准入 |
+| 50 | [RUCKUS · St. Martin Parish](diagrams/st-martin.png) | 校内汇聚、城域光纤和双数据中心，RUCKUS One 统一管理 |
+| 51 | [Ubiquiti UniFi · Lakeland](diagrams/lakeland.png) | EFG 网关和双核心连接配线间，教学与安防共用网络 |
+| 52 | [Fortinet · Encinitas Union](diagrams/encinitas.png) | FortiGate 管理有线、无线设备，FortiVoice 提供语音服务 |
 
 ### 业务补充简图
 
-[校园业务分类树](diagrams/business.png)和以下 14 张简图供单独查阅，按使用地点或操作列举业务细节。主稿第 17 页按网络需求归纳业务，后续按校内接线和出口位置选择拓扑。
+[校园业务分类树](diagrams/business.png)和以下 14 张简图供单独查阅，按使用地点或操作列举业务细节。主稿第 18 页按网络需求归纳业务，后续按校内接线和出口位置选择拓扑。
 
 | 简图 | 说明 |
 |---|---|

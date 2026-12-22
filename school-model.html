@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单校网络资源测算 · 美国 K–12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#152f51;background:#f4f7fa}
+header{background:#193558;color:white;border-top:5px solid #078676}main,header div{max-width:1120px;padding:22px 4%;margin:auto}
+h1{font-size:28px;margin:0}h2{font-size:20px;margin:20px 0 10px}p{margin:8px 0}header p{color:#dce7f6}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,202px),1fr));gap:13px 18px}
+label{font-size:14px;color:#3b536c}input,select,button{display:block;width:100%;padding:9px;border:1px solid #adc0d2;border-radius:4px;background:white;font:inherit;color:#152f51;margin-top:3px}
+button{background:#086e65;color:white;cursor:pointer;border:0;align-self:end}
+#summary{background:white;border-left:4px solid #058278;padding:12px 18px;margin-top:18px}
+b{color:#006e64;font-size:18px}strong,.fail{color:#a13912}a{color:#045e86}
+table{border-collapse:collapse;width:100%;white-space:nowrap;background:white;font-variant-numeric:tabular-nums}
+td,th{padding:8px 12px;text-align:right}td:first-child,th:first-child{text-align:left}
+tr:nth-child(even){background:#eaf1f7}th{background:#203b60;color:white}section{overflow:auto}
+footer{font-size:14px;color:#4a5c72;margin-top:22px;border-top:1px solid #bbcbd8;padding-top:12px}
+</style>
+<header><div><h1>单校网络资源测算</h1><p>美国 K–12 校园网络　/　Ventura 学区 2025–26 学年 · 25 所学校</p></div></header>
+<main>
+<label>学校样本<select id="site"></select></label><p id="source"></p>
+<h2>教室、公共点位与交换机</h2>
+<form id="controls">
+<label>教室数<input id="rooms" type="number" min="1" max="1500" required></label>
+<label>配线间数（0 为自动划区）<input id="zones" type="number" min="0" max="1500" value="0" required></label>
+<label>每区公共 AP 数<input id="ap" type="number" min="0" max="40" value="2" required></label>
+<label>每区摄像机数<input id="cam" type="number" min="0" max="40" value="4" required></label>
+<label>每区办公及打印端口数<input id="office" type="number" min="0" max="40" value="4" required></label>
+<label>AP 单口功率（W）<input id="watts" type="number" min="0.1" max="90" step="0.1" value="30" required></label>
+<label>电话单口功率（W）<input id="tel" type="number" min="0.1" max="90" step="0.1" value="7" required></label>
+<label>摄像机单口功率（W）<input id="video" type="number" min="0.1" max="90" step="0.1" value="15.4" required></label>
+<label>每台可用 PoE（W）<input id="cap" type="number" min="1" max="5000" value="740" required></label>
+<label>端口与功率加成（%）<input id="margin" type="number" min="0" max="100" value="20" required></label>
+<label>校内拓扑<select id="top"><option>A 单核心直连</option><option selected>B 双核心直连</option><option>C 两区各双汇聚</option></select></label>
+<button id="restore" type="button">恢复本校默认值</button></form>
+<div id="summary" aria-live="polite"></div>
+<section><table><thead><tr><th>配线间</th><th>教室数</th><th>AP</th><th>在用铜口</th><th>含余量铜口</th><th>分配 W</th><th>预算 W</th><th>校核</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer><p>每间教室接 1 台 AP、1 部 IP 电话和 1 台独立供电大屏。每区 1 台 48 口接入交换机，另有独立光口。自动划区按端口上限估算，教室尽量均分，每区的功率预算向上取整。MDF 不接终端。C 的汇聚与接入共用机房。设备互联和互联网出口另计。</p>
+<p>在校人数用于分档。机房位置需核对平面图与线缆路径，AP 数量需经现场勘测。功率校核仅比较总预算，单口供电标准、电源故障及 UPS 续航另行核实。所有计算在本地完成。</p>
+<a href="https://resources.finalsite.net/images/v1777328095/venturausdorg/p3zbufegyhuzfkt0idut/SchoolWorks_VenturaUnifiedDemographics2025-Report.pdf#page=90">学区原表 · 第 85 页</a>　<a href="https://github.com/YuuUehara/K12-R/blob/main/school-model.md">参数依据和逐校明细</a></footer></main>
+<script>
+const schools=[["ATLAS", 446, 34], ["Citrus Glen Elem", 480, 25], ["E. P. Foster Elem", 299, 26], ["Elmhurst Elem", 371, 29], ["Juanamaria Elem", 318, 25], ["Junipero Serra Elem", 389, 29], ["Lemon Grove", 279, 23], ["Lincoln Elem", 208, 13], ["Loma Vista Elem", 372, 21], ["Montalvo Elem", 422, 22], ["Mound Elem", 540, 29], ["Pierpont Elem", 295, 12], ["Poinsettia Elem", 377, 25], ["Portola Elem", 445, 29], ["Sheridan Way Elem", 284, 35], ["Sunset Elem", 352, 20], ["Will Rogers Elem", 400, 27], ["Anacapa Middle", 631, 41], ["Balboa Middle", 843, 56], ["Cabrillo Middle", 939, 45], ["DATA Middle", 536, 39], ["Buena High", 1487, 96], ["El Camino High", 223, 6], ["Foothill Technology High", 939, 35], ["Ventura High", 1927, 110]], el=id=>document.getElementById(id),num=id=>Number(el(id).value),site=el('site'),ctrl=el('controls'),summary=el('summary'),rows=el('rows');
+schools.forEach(([name,n,c],i)=>site.add(new Option(name+'　·　'+n+' 人　·　'+c+' 间教室',i)));
+site.value=schools.findIndex(r=>r[0].startsWith('Foothill'));
+function reset(){
+ ctrl.reset();const [name,n,c]=schools[num('site')];el('rooms').value=c;
+ el('source').textContent=(n<500?'小型':n<1000?'中型':'大型')+'校。原表记录 '+n+' 人、'+c+' 间教室。下方设备和接线均为测算，修改参数不改变原表。';
+ el('top').selectedIndex=n<500?0:1;calc()
+}
+function calc(){
+ rows.innerHTML='';
+ function error(s){summary.innerHTML='<strong>'+s+'</strong>'}
+ if(!ctrl.checkValidity())return error('请检查参数范围及小数位数。');
+ const c=num('rooms'),a=num('ap'),v=num('cam'),other=a+v+num('office'),f=100+num('margin'),limit=Math.floor((Math.floor(4800/f)-other)/3),t=el('top').selectedIndex;
+ if(!num('zones')&&limit<1)return error('每区公共设备已占用过多端口，无法再分配一间教室。请调整点位或增配交换机。');
+ const z=num('zones')||Math.ceil(c/limit);
+ if(z>c)return error('本模型要求每个配线间至少服务一间教室。');
+ let total=0,peak=0,bad=0,html='';
+ for(let i=0;i<z;i++){
+ const n=Math.floor(c/z)+(i<c%z?1:0),p=n*3+other,pp=Math.ceil(p*f/100),raw=Math.round(10*((n+a)*num('watts')+n*num('tel')+v*num('video'))),w=Math.ceil(raw*f/1000);
+ let fail=[pp>48?'端口':'',w>num('cap')?'功率':''].filter(Boolean).join('、');
+ total+=w;peak=Math.max(peak,w);if(fail)bad++;
+ html+='<tr><td>IDF '+(i+1)+'</td><td>'+n+'</td><td>'+(n+a)+'</td><td>'+p+'</td><td>'+pp+'</td><td>'+(raw/10).toFixed(1)+'</td><td>'+w+'</td><td class="'+(fail?'fail':'')+'">'+(fail?fail+'超限':'通过')+'</td></tr>'
+ }
+ rows.innerHTML=html;
+ const agg=t===2?4:0,k=t===0?1:2;
+ let text=bad?'<strong>'+bad+' 处超限。每处一台的方案不可用，请调整划区或在原机房增配交换机并重新分配端口。</strong>':t===2&&z<2?'<strong>两区汇聚至少需要两处配线间。</strong>':
+ '交换机共 <b id="count">'+(z+agg+k)+' 台</b>，接入 '+z+' 台，汇聚 '+agg+' 台，核心 '+k+' 台。'+['单上联 '+z+' 条，核心停机时全校中断。','双上联 '+2*z+' 条，每台核心使用 '+z+' 个接入侧光口。','接入到汇聚 '+2*z+' 条，汇聚到核心 8 条。'][t];
+ summary.innerHTML='<b>'+z+' 个 IDF　/　1 个 MDF　/　'+(c+a*z)+' 台 AP</b>　使用 '+(3*c+other*z)+' 个铜口。<p>全校 PoE 预算 <b id="total">'+total+' W</b>，单间最高 '+peak+' W。</p>'+text
+}
+ctrl.oninput=calc;ctrl.onsubmit=e=>e.preventDefault();site.onchange=reset;el('restore').onclick=reset;reset();
+</script></html>

@@ -12,6 +12,12 @@
 | 初中（Middle） | 15,952 所 | 568 人 |
 | 高中（High School） | 17,579 所 | 833 人 |
 
+## 单校规模与教学用房
+
+学段说明学校服务哪些年级，在校人数用于划分单校规模。第 6 页按不足 500 人、500–999 人、1,000 人及以上分组。Ventura 学区的 El Camino、Foothill Technology 和 Buena 均为高中，分别有 223、939 和 1,487 名学生，覆盖三档。
+
+[25 所学校的教室数及设备测算](school-model.md)列出第 33–36 页的计算依据。[离线计算器](school-model.html)可替换教室、配线间、设备功率和拓扑条件。表中网络数量为规划值。以下 Claymont 数据为招标数量。
+
 ## 同一学区各校的交换机需求
 
 第 5 页将俄亥俄州 Claymont 学区的校名和地址与 [FY2027 交换机招标书第 2 页](https://publicdata.usac.org/EPC/Prd/Form470/270004181/129654/22914879-RFP%20Network%20Switches%202027v2.pdf#page=2) 逐一匹配。文件于 2026 年 11 月发布，拟在 2027 年暑期更换设备。人数采用 2024–25 学年的统计。两份资料跨年，只用于对照规模，不能据此计算全国通用的生均设备数。
@@ -45,18 +51,18 @@
 
 ## 无线接入与供电
 
-- [Lakeland 学区案例](https://casestudies.ui.com/case-study/lakeland-school-district-building-a-reliable-budget-friendly-district-network) 描述部分教室同时使用 20–30 台学生电脑。第 20 页采用四间教室各 30 台与礼堂 120 台的对照算例。AP 数量需结合座位、覆盖、终端频段、信道占用与并发测试确定。参考 [HPE Aruba 射频设计](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-047-rf-design/) 和 [容量核算指南](https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/design-guides/lpv/network-capacity/)。
+- [Lakeland 学区案例](https://casestudies.ui.com/case-study/lakeland-school-district-building-a-reliable-budget-friendly-district-network) 描述部分教室同时使用 20–30 台学生电脑。第 21 页采用四间教室各 30 台与礼堂 120 台的对照算例。AP 数量需结合座位、覆盖、终端频段、信道占用与并发测试确定。参考 [HPE Aruba 射频设计](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-047-rf-design/) 和 [容量核算指南](https://arubanetworking.hpe.com/techdocs/aos/wifi-design-deploy/design-guides/lpv/network-capacity/)。
 - [College Board 最低带宽表](https://bluebook.collegeboard.org/technology/networks/measure-speed-building) 列出 AP 考试每人下行 1 Mb/s、上行 0.2 Mb/s。120 人需要 120/24 Mb/s，三校加上假设的 400/100 Mb/s 其他流量，共 760/172 Mb/s。这里的 AP 指大学先修课程考试。
 - [Cisco Wireless 9176I 数据表](https://www.cisco.com/site/us/en/products/collateral/networking/wireless/access-points/wireless-9176-series-access-points-ds.html) 在 802.3at 和 802.3bt Class 5 两种条件下分别列出 2.5 Gb/s、10 Gb/s 的有线速率和 25.5 W、39 W 的设备侧最大 PoE 功耗。单口预算以协商分配与线损为准。这组规格不适用于所有 Wi-Fi 7 设备。
-- 第 23 页另设一组供电算例。8 × 25 W + 6 × 15 W + 4 × 5 W = 310 W。可用功率为 370 W 时余 60 W，故障后仅剩 250 W 时缺 60 W。这里的分配值与电源故障条件均为演算输入。
+- 第 24 页另设一组供电算例。8 × 25 W + 6 × 15 W + 4 × 5 W = 310 W。可用功率为 370 W 时余 60 W，故障后仅剩 250 W 时缺 60 W。这里的分配值与电源故障条件均为演算输入。
 
 ## 校园主干演算
 
-第 37 页以每个配线间一组上联、每条万兆线路两端各一个光模块、每条占用两芯为条件。[Eastmont 初中招标书](https://www.eastmont206.org/departments/technology/files/documents/Erate/2025/RFP%20ESD20250116-EJHS-Fiber.pdf#page=2) 只为 9 个配线间和万兆升级目标提供依据。下表的单、双上联都是对照演算。
+第 42 页以每个配线间一组上联、每条万兆线路两端各一个光模块、每条占用两芯为条件。[Eastmont 初中招标书](https://www.eastmont206.org/departments/technology/files/documents/Erate/2025/RFP%20ESD20250116-EJHS-Fiber.pdf#page=2) 只为 9 个配线间和万兆升级目标提供依据。下表的单、双上联都是对照演算。
 
 | 配线间与接法 | 万兆线路 | 主机房接入侧光口 | 两端光模块与在用纤芯 |
 | --- | --- | --- | --- |
-| 3 处，双上联 | 6 条 | 共 6 个，每台核心 3 个 | 12 个光模块，合计占用 12 芯。对应第 32 页单栋高中。 |
+| 3 处，双上联 | 6 条 | 共 6 个，每台核心 3 个 | 12 个光模块，合计占用 12 芯。对应第 37 页单栋高中。 |
 | 5 处，双上联 | 10 条 | 共 10 个，每台核心 5 个 | 20 个光模块，合计占用 20 芯。比原来增加 8 个模块、8 芯光纤。 |
 | 9 处，单上联 | 9 条 | 共 9 个 | 18 个光模块，合计占用 18 芯。每个配线间占用 2 芯。 |
 | 9 处，双上联 | 18 条 | 共 18 个，每台核心 9 个 | 36 个光模块，合计占用 36 芯。每个配线间占用 4 芯。 |
