@@ -21,53 +21,60 @@ footer{font-size:14px;color:#4a5c72;margin-top:22px;border-top:1px solid #bbcbd8
 <h2>教室、公共点位与交换机</h2>
 <form id="controls">
 <label>教室数<input id="rooms" type="number" min="1" max="1500" required></label>
-<label>配线间数（0 为自动划区）<input id="zones" type="number" min="0" max="1500" value="0" required></label>
+<label>配线间数（按布线位置）<input id="zones" type="number" min="1" max="1500" value="6" required></label>
 <label>每区公共 AP 数<input id="ap" type="number" min="0" max="40" value="2" required></label>
 <label>每区摄像机数<input id="cam" type="number" min="0" max="40" value="4" required></label>
 <label>每区办公及打印端口数<input id="office" type="number" min="0" max="40" value="6" required></label>
-<label>每间教室铜口数<input id="rports" type="number" min="3" max="12" value="6" required></label>
-<label>专项机房/场馆附加铜口<input id="special" type="number" min="0" max="600" value="30" required></label>
-<label>AP 单口功率（W）<input id="watts" type="number" min="0.1" max="90" step="0.1" value="30" required></label>
-<label>电话单口功率（W）<input id="tel" type="number" min="0.1" max="90" step="0.1" value="7" required></label>
-<label>摄像机单口功率（W）<input id="video" type="number" min="0.1" max="90" step="0.1" value="15.4" required></label>
-<label>每台可用 PoE（W）<input id="cap" type="number" min="1" max="5000" value="740" required></label>
-<label>端口与功率加成（%）<input id="margin" type="number" min="0" max="100" value="25" required></label>
+<label>每间教室分配铜口数<input id="rports" type="number" min="3" max="12" value="6" required></label>
+<label>全校专项非供电铜口<input id="special" type="number" min="0" max="600" value="30" required></label>
+<label>AP 端口预留（W）<input id="watts" type="number" min="0.1" max="90" step="0.1" value="30" required></label>
+<label>电话端口预留（W）<input id="tel" type="number" min="0.1" max="90" step="0.1" value="7" required></label>
+<label>摄像机端口预留（W）<input id="video" type="number" min="0.1" max="90" step="0.1" value="15.4" required></label>
+<label>每台可用 PoE 预算（W）<input id="cap" type="number" min="1" max="5000" value="740" required></label>
+<label>需求加成（%）<input id="margin" type="number" min="0" max="100" value="25" required></label>
 <label>校内拓扑<select id="top"><option>A 单核心直连</option><option selected>B 双核心直连</option><option>C 两区各双汇聚</option></select></label>
+<label>交换机单口供电上限（W）<input id="maxport" type="number" min="1" max="90" value="30" required></label>
+<label>专项口逐间分配（留空均分）<input id="parts" type="text" placeholder="按顺序用逗号分隔"></label>
+<label>每处需保留的原端口（可选）<input id="keep" type="text" placeholder="按顺序用逗号分隔"></label>
 <button id="restore" type="button">恢复本校默认值</button></form>
 <div id="summary" aria-live="polite"></div>
-<section><table><thead><tr><th>配线间</th><th>教室数</th><th>AP</th><th>在用铜口</th><th>含余量铜口</th><th>分配 W</th><th>预算 W</th><th>校核</th></tr></thead><tbody id="rows"></tbody></table></section>
-<footer><p>每间教室接 1 台 AP、1 部 IP 电话和 1 台独立供电大屏。每区 1 台 48 口接入交换机，另有独立光口。自动划区按端口上限估算，教室尽量均分，每区的功率预算向上取整。MDF 不接终端。C 的汇聚与接入共用机房。设备互联和互联网出口另计。</p>
-<p>在校人数用于分档。机房位置需核对平面图与线缆路径，AP 数量需经现场勘测。功率校核仅比较总预算，单口供电标准、电源故障及 UPS 续航另行核实。所有计算在本地完成。</p>
-<a href="https://resources.finalsite.net/images/v1777328095/venturausdorg/p3zbufegyhuzfkt0idut/SchoolWorks_VenturaUnifiedDemographics2025-Report.pdf#page=90">学区原表 · 第 85 页</a>　<a href="https://github.com/YuuUehara/K12-R/blob/main/school-model.md">参数依据和逐校明细</a></footer></main>
+
+<section><table><thead><tr><th>位置</th><th>教室</th><th>AP</th><th>专项口</th><th>分配口</th><th>需保留</th><th>PoE 分配 W</th><th>预算 W</th><th>接入台数下限</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer><p>按第 31–34 页的点位假设，每间教室有 1 台 AP 和 1 部电话，每个配线间另计公共 AP 和摄像机。其余端口不供电。教室与专项口分别均分，余数从第一处起分配。需保留的原端口容量包含已有点位，和新需求取较大者。</p>
+<p>按交换机侧等级预留。AP 可用 30、45、60 W 比较 Class 4、5、6，同时调整设备单口上限。供电和端口加成以需求为基数。预算按每处向上取整。接入交换机有 48 个供电铜口，上联光口独立。每处按一个堆叠组计上联，堆叠规模、逐台功率分配和电源故障后容量另计。</p>
+<p>主机房不接终端，C 的两对汇聚与接入共用机房。模型用于比较设备容量，不能凭在校人数推定安装台数。计算全部在本地完成。</p>
+<a href="https://resources.finalsite.net/images/v1777328095/venturausdorg/p3zbufegyhuzfkt0idut/SchoolWorks_VenturaUnifiedDemographics2025-Report.pdf#page=90">Ventura 学区原表</a>　<a href="https://github.com/YuuUehara/K12-R/blob/main/school-model.md">逐校明细与计算方法</a></footer></main>
 <script>
-const schools=[["ATLAS", 446, 34], ["Citrus Glen Elem", 480, 25], ["E. P. Foster Elem", 299, 26], ["Elmhurst Elem", 371, 29], ["Juanamaria Elem", 318, 25], ["Junipero Serra Elem", 389, 29], ["Lemon Grove", 279, 23], ["Lincoln Elem", 208, 13], ["Loma Vista Elem", 372, 21], ["Montalvo Elem", 422, 22], ["Mound Elem", 540, 29], ["Pierpont Elem", 295, 12], ["Poinsettia Elem", 377, 25], ["Portola Elem", 445, 29], ["Sheridan Way Elem", 284, 35], ["Sunset Elem", 352, 20], ["Will Rogers Elem", 400, 27], ["Anacapa Middle", 631, 41], ["Balboa Middle", 843, 56], ["Cabrillo Middle", 939, 45], ["DATA Middle", 536, 39], ["Buena High", 1487, 96], ["El Camino High", 223, 6], ["Foothill Technology High", 939, 35], ["Ventura High", 1927, 110]], el=id=>document.getElementById(id),num=id=>Number(el(id).value),site=el('site'),ctrl=el('controls'),summary=el('summary'),rows=el('rows');
+const schools=[["ATLAS", 446, 34, 7, 30], ["Citrus Glen Elem", 480, 25, 5, 30], ["E. P. Foster Elem", 299, 26, 6, 30], ["Elmhurst Elem", 371, 29, 6, 30], ["Juanamaria Elem", 318, 25, 5, 30], ["Junipero Serra Elem", 389, 29, 6, 30], ["Lemon Grove", 279, 23, 5, 30], ["Lincoln Elem", 208, 13, 3, 30], ["Loma Vista Elem", 372, 21, 5, 30], ["Montalvo Elem", 422, 22, 5, 30], ["Mound Elem", 540, 29, 5, 80], ["Pierpont Elem", 295, 12, 3, 30], ["Poinsettia Elem", 377, 25, 5, 30], ["Portola Elem", 445, 29, 6, 30], ["Sheridan Way Elem", 284, 35, 7, 30], ["Sunset Elem", 352, 20, 4, 30], ["Will Rogers Elem", 400, 27, 6, 30], ["Anacapa Middle", 631, 41, 7, 80], ["Balboa Middle", 843, 56, 10, 80], ["Cabrillo Middle", 939, 45, 7, 80], ["DATA Middle", 536, 39, 7, 80], ["Buena High", 1487, 96, 12, 240], ["El Camino High", 223, 6, 2, 30], ["Foothill Technology High", 939, 35, 6, 80], ["Ventura High", 1927, 110, 14, 240]], el=id=>document.getElementById(id),num=id=>Number(el(id).value),site=el('site'),ctrl=el('controls'),summary=el('summary'),rows=el('rows');
 schools.forEach(([name,n,c],i)=>site.add(new Option(name+'　·　'+n+' 人　·　'+c+' 间教室',i)));
 site.value=schools.findIndex(r=>r[0].startsWith('Foothill'));
-function reset(){
- ctrl.reset();const [name,n,c]=schools[num('site')];el('rooms').value=c;
- el('source').textContent=(n<500?'小型':n<1000?'中型':'大型')+'校。原表记录 '+n+' 人、'+c+' 间教室。下方设备和接线均为测算，修改参数不改变原表。';
+function restoreValues(){
+ ctrl.reset();const [name,n,c,z,sp]=schools[num('site')];el('rooms').value=c;el('zones').value=z;el('special').value=sp;
+ el('source').textContent=(n<500?'小型':n<1000?'中型':'大型')+'校。学区记录 '+n+' 人、'+c+' 间教室。其余为可调整假设，修改参数不改变原始记录。';
  el('top').selectedIndex=n<500?0:1;calc()
 }
+const spread=(m,z,i)=>Math.floor(m/z)+(i<m%z?1:0);
 function calc(){
  rows.innerHTML='';
  function error(s){summary.innerHTML='<strong>'+s+'</strong>'}
  if(!ctrl.checkValidity())return error('请检查参数范围及小数位数。');
- const c=num('rooms'),a=num('ap'),v=num('cam'),other=a+v+num('office'),f=100+num('margin'),rp=num("rports"),sp=num("special"),limit=Math.max(1,Math.floor((Math.floor(4800/f)-other)/rp)),t=el('top').selectedIndex;
- if(!num('zones')&&limit<1)return error('每区公共设备已占用过多端口，无法再分配一间教室。请调整点位或增配交换机。');
- const z=num('zones')||Math.ceil(c/limit);
- if(z>c)return error('本模型要求每个配线间至少服务一间教室。');
- let total=0,peak=0,bad=0,html='';
+ const c=num('rooms'),a=num('ap'),v=num('cam'),other=a+v+num('office'),f=100+num('margin'),rp=num('rports'),sp=num('special'),t=el('top').selectedIndex,z=num('zones'),limit=Math.floor(4800/f);
+ const parse=id=>el(id).value.trim()?el(id).value.trim().split(/[,，、 ]+/).map(Number):null;
+ let parts=parse('parts'),keep=parse('keep');
+ if([parts,keep].some(b=>b&&(b.length!==z||b.some(x=>!Number.isInteger(x)||x<0||x>100000))))return error('逐间清单需与配线间数量一致，每项为非负整数。');
+ if(parts&&parts.reduce((x,y)=>x+y,0)!==sp)return error('专项口逐间之和应等于全校专项端口数。');
+ if(Math.max(num('watts'),num('tel'),v?num('video'):0)>Math.min(num('maxport'),num('cap')))return error('单口供电能力不足。增加交换机台数无法提高单口功率。');
+ let total=0,peak=0,qty=0,html='',sum=0,maxgroup=0;
  for(let i=0;i<z;i++){
- const n=Math.floor(c/z)+(i<c%z?1:0),p=n*rp+other+Math.ceil(sp/z),pp=Math.ceil(p*f/100),raw=Math.round(10*((n+a)*num('watts')+n*num('tel')+v*num('video'))),w=Math.ceil(raw*f/1000);
- let fail=[pp>48?'端口':'',w>num('cap')?'功率':''].filter(Boolean).join('、');
- total+=w;peak=Math.max(peak,w);if(fail)bad++;
- html+='<tr><td>IDF '+(i+1)+'</td><td>'+n+'</td><td>'+(n+a)+'</td><td>'+p+'</td><td>'+pp+'</td><td>'+(raw/10).toFixed(1)+'</td><td>'+w+'</td><td class="'+(fail?'fail':'')+'">'+(fail?fail+'超限':'通过')+'</td></tr>'
+ const n=spread(c,z,i),s=parts?parts[i]:spread(sp,z,i),p=n*rp+other+s,k=keep?keep[i]:0,raw=Math.round(10*((n+a)*num('watts')+n*num('tel')+v*num('video'))),w=Math.ceil(raw*f/1000);
+ const unit=Math.max(Math.ceil(p/limit),Math.ceil(w/num('cap')),Math.ceil(k/48));
+ sum+=p;qty+=unit;total+=w;peak=Math.max(peak,w);maxgroup=Math.max(maxgroup,unit);
+ html+='<tr><td>IDF '+(i+1)+'</td><td>'+[n,n+a,s,p,k,(raw/10).toFixed(1),w,unit].join('</td><td>')+'</td></tr>'
  }
  rows.innerHTML=html;
  const agg=t===2?4:0,k=t===0?1:2;
- let text=bad?'<strong>'+bad+' 处超限。每处一台的方案不可用，请调整划区或在原机房增配交换机并重新分配端口。</strong>':t===2&&z<2?'<strong>两区汇聚至少需要两处配线间。</strong>':
- '交换机共 <b id="count">'+(z+agg+k)+' 台</b>，接入 '+z+' 台，汇聚 '+agg+' 台，核心 '+k+' 台。'+['单上联 '+z+' 条，核心停机时全校中断。','双上联 '+2*z+' 条，每台核心使用 '+z+' 个接入侧光口。','接入到汇聚 '+2*z+' 条，汇聚到核心 8 条。'][t];
- summary.innerHTML='<b>'+z+' 个 IDF　/　1 个 MDF　/　'+(c+a*z)+' 台 AP</b>　使用 '+(rp*c+other*z+sp)+' 个铜口。<p>全校 PoE 预算 <b id="total">'+total+' W</b>，单间最高 '+peak+' W。</p>'+text
+ let text=t===2&&z<2?'<strong>两区汇聚至少需要两处配线间。</strong>':'交换机合计 <b id="count">'+(qty+agg+k)+' 台</b>，接入 '+qty+' 台，汇聚 '+agg+' 台，核心 '+k+' 台。'+['单上联 '+z+' 条。','双上联 '+2*z+' 条，每台核心使用 '+z+' 个接入侧光口。','接入到汇聚 '+2*z+' 条，汇聚到核心 8 条。'][t];
+ summary.innerHTML='<b>'+z+' 个 IDF　/　1 个 MDF　/　'+(c+a*z)+' 台 AP</b>　共分配 '+sum+' 个铜口。<p>单台按 '+limit+' 口分配，全校只按总口数折算至少 '+Math.ceil(sum/limit)+' 台。逐间核算至少 <b>'+qty+' 台接入交换机</b>，最大组 '+maxgroup+' 台。</p><p>全校 PoE 预算 <b id="total">'+total+' W</b>，单处最高 '+peak+' W。</p>'+text
 }
-ctrl.oninput=calc;ctrl.onsubmit=e=>e.preventDefault();site.onchange=reset;el('restore').onclick=reset;reset();
+ctrl.oninput=calc;ctrl.onsubmit=e=>e.preventDefault();site.onchange=restoreValues;el('restore').onclick=restoreValues;restoreValues();
 </script></html>
