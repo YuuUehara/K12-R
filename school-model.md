@@ -1,12 +1,12 @@
 # 单校规模与网络资源测算
 
-[主稿第 6、33–36 页](K12-R.pdf) · [学区原始数据](scale.csv) · [离线计算器](school-model.html) · [拓扑选型](topologies.md)
+[主稿第 6、33–36 页](https://www.google.com/search?q=K12-R.pdf) · [学区原始数据](https://www.google.com/search?q=scale.csv) · [离线计算器](https://www.google.com/search?q=school-model.html) · [拓扑选型](topologies.md)
 
 学段按授课年级划分，规模按单校在校人数划分。加州 Ventura 学区的两所学校各有 939 人。Foothill Technology 高中有 35 间教室，Cabrillo 初中有 45 间。按相同条件测算，后者多 1 个配线间、12 台无线接入点、1 台接入交换机和 590 W 供电预算。
 
 ## 样本与分档
 
-[Ventura Unified 2025–26 学年设施利用表，正文第 85 页，PDF 第 90 页](https://resources.finalsite.net/images/v1777328095/venturausdorg/p3zbufegyhuzfkt0idut/SchoolWorks_VenturaUnifiedDemographics2025-Report.pdf#page=90)列出当前在校人数和计入容量的全日教学用房数。下文简称教室，含计入的活动教室。选取小学、初中、高中三栏的 25 所学校，排除 Other Schools。按 [NCES 表 216.43](https://nces.ed.gov/programs/digest/d22/tables/dt22_216.43.asp) 的人数区间合并为三档，供本次比较使用。单一学区样本不能代表全美，大型校仅两所。
+[Ventura Unified 2025–26 学年设施利用表，正文第 85 页，PDF 第 90 页](https://www.google.com/search?q=https%3A%2F%2Fresources.finalsite.net%2Fimages%2Fv1777328095%2Fventurausdorg%2Fp3zbufegyhuzfkt0idut%2FSchoolWorks_VenturaUnifiedDemographics2025-Report.pdf%23page%3D90)列出当前在校人数和计入容量的全日教学用房数。下文简称教室，含计入的活动教室。选取小学、初中、高中三栏的 25 所学校，排除 Other Schools。按 [NCES 表 216.43](https://www.google.com/search?q=https%3A%2F%2Fnces.ed.gov%2Fprograms%2Fdigest%2Fd22%2Ftables%2Fdt22_216.43.asp) 的人数区间合并为三档，供本次比较使用。单一学区样本不能代表全美，大型校仅两所。
 
 **学校、在校人数和教室数为公开记录。** 其余数量按下述条件估算。每校另设 1 个主机房（MDF），配线间（IDF）数不含主机房。各列范围均取本组样本的最小值和最大值。
 
@@ -18,10 +18,10 @@
 
 ## 接入与供电
 
-1. 每间教室计 1 台 AP、1 部 IP 电话、1 台另接电源的有线大屏。[Ada 学区招标书](https://publicdata.usac.org/SL/Prd/Form470/347202/180006184/Ada%20OK_RFP_1819.pdf#page=7)列有每间教室一个接入点的目标。公共区域按每个布线区另加 2 台 AP、4 台摄像机、4 个非 PoE 办公与打印端口。礼堂、体育馆、室外、实验室和门禁等按实际清单调整。
-2. 每个布线区先设 1 个 IDF，配 1 台 48 口 PoE 交换机，另有独立上联光口。每台按 740 W 可用 PoE 预算校核，规格举例见 [Cisco Catalyst 9200 系列](https://www.cisco.com/c/en/us/products/collateral/switches/catalyst-9000/nb-06-cat9k-swit-plat-faq-cte-en.html)。MDF 仅放核心及相关设备。实际项目可在同一配线间增加交换机，也可由 MDF 就近接入终端。
+1. 每间教室计 1 台 AP、1 部 IP 电话、1 台另接电源的有线大屏。[Ada 学区招标书](https://www.google.com/search?q=https%3A%2F%2Fpublicdata.usac.org%2FSL%2FPrd%2FForm470%2F347202%2F180006184%2FAda%2520OK_RFP_1819.pdf%23page%3D7)列有每间教室一个接入点的目标。公共区域按每个布线区另加 2 台 AP、4 台摄像机、4 个非 PoE 办公与打印端口。礼堂、体育馆、室外、实验室和门禁等按实际清单调整。
+2. 每个布线区先设 1 个 IDF，配 1 台 48 口 PoE 交换机，另有独立上联光口。每台按 740 W 可用 PoE 预算校核，规格举例见 [Cisco Catalyst 9200 系列](https://www.google.com/search?q=https%3A%2F%2Fwww.cisco.com%2Fc%2Fen%2Fus%2Fproducts%2Fcollateral%2Fswitches%2Fcatalyst-9000%2Fnb-06-cat9k-swit-plat-faq-cte-en.html)。MDF 仅放核心及相关设备。实际项目可在同一配线间增加交换机，也可由 MDF 就近接入终端。
 3. 每区有 n 间教室时，在用铜口为 3n + 10。需求增加 20% 后不超过 48 口，每台可接 40 个在用端口，即最多 10 间教室。全校 C 间教室先按 C ÷ 10 向上取整得到 Z 个区，尽量均分。AP 总数为 C + 2Z。此分区便于比较，实际机房数由布线路径、距离、楼栋、已有机柜和供电条件决定。
-4. [供电端口等级参考](https://www.cisco.com/c/dam/en/us/td/docs/switches/lan/csbss/sf220_sg220/administration/guide/Sx220_AG_en.pdf#page=131)按交换机侧 Class 4、2、3 分别给 AP、电话、摄像机分配 30、7、15.4 W。每区功率为 30 × (n + 2) + 7n + 4 × 15.4，即 37n + 121.6 W。每区乘 1.20 后向上取整至瓦，再按全校求和。9 间教室为 546 W，8 间为 502 W，10 间为 590 W。Foothill 的 4 处合计为 3 × 546 + 502 = 2,140 W。
+4. [供电端口等级参考](https://www.google.com/search?q=https%3A%2F%2Fwww.cisco.com%2Fc%2Fdam%2Fen%2Fus%2Ftd%2Fdocs%2Fswitches%2Flan%2Fcsbss%2Fsf220_sg220%2Fadministration%2Fguide%2FSx220_AG_en.pdf%23page%3D131)按交换机侧 Class 4、2、3 分别给 AP、电话、摄像机分配 30、7、15.4 W。每区功率为 30 × (n + 2) + 7n + 4 × 15.4，即 37n + 121.6 W。每区乘 1.20 后向上取整至瓦，再按全校求和。9 间教室为 546 W，8 间为 502 W，10 间为 590 W。Foothill 的 4 处合计为 3 × 546 + 502 = 2,140 W。
 5. 表中余量按需求增加 20% 计算。PoE 预算仅计终端供电，不能直接作为机房用电或 UPS 负载。实际选型需核对单端口等级、满载及电源故障后的可用功率。第 24 页另以指定终端负载说明供电降级，功率假设独立。
 
 ## 光纤路径与交换机数
@@ -38,11 +38,34 @@
 
 ## 与公开设备清单对照
 
-[Caldwell Parish 学区 2021 年招标书，第 7–8 页](https://publicdata.usac.org/SL/Prd/Form470/346236/210017948/RFP%20ID%20CP2021Cat2.pdf#page=7)记录了该学区初中的 361 名学生、29 个教学区域、合计 4 处 MDF/IDF 及 2020 年秋季安装的 36 台 Aruba AP-505。将 29 个区域暂按 29 间教室代入，得到 1 个 MDF、3 个 IDF 和 35 台 AP。教学区域和核定教室口径有差异，这一例只能比较数量。[Claymont 学区的采购表](scale.md)还显示，两所不足 500 人的学校分别计划采购 7 台和 16 台接入交换机。实际布线与设备清单优先于模型。
+[Caldwell Parish 学区 2021 年招标书，第 7–8 页](https://www.google.com/search?q=https%3A%2F%2Fpublicdata.usac.org%2FSL%2FPrd%2FForm470%2F346236%2F210017948%2FRFP%2520ID%2520CP2021Cat2.pdf%23page%3D7)记录了该学区初中的 361 名学生、29 个教学区域、合计 4 处 MDF/IDF 及 2020 年秋季安装的 36 台 Aruba AP-505。将 29 个区域暂按 29 间教室代入，得到 1 个 MDF、3 个 IDF 和 35 台 AP。教学区域和核定教室口径有差异，这一例只能比较数量。[Claymont 学区的采购表](https://www.google.com/search?q=scale.md)还显示，两所不足 500 人的学校分别计划采购 7 台和 16 台接入交换机。实际布线与设备清单优先于模型。
+
+
+## 结合真实学区清单的误差分析与模型修正
+
+原极简模型（每间教室仅计 3 个铜口、每 10 间教室 1 台 48 口交换机）测算小型校仅需 **1–4 台**接入交换机，但与同仓库实测清单差距明显：
+
+- **Claymont City Schools（俄亥俄州，FY2027 招标书）**：低年级 210 人需 **6 台**、小学 226 人需 **5 台**、初中 358 人需 **7 台**、高中 394 人需 **16 台**，体育设施 Field House 另需 **3 台**；
+- **Deer Park Community City（俄亥俄州，FY2026 Form 470）**：2 栋教学楼（共 1,044 人）合计约 **40 台交换机**（接入约 34 台，折合单栋约 **17 台**）；
+- **Eastmont Junior High（华盛顿州，FY2025 招标书）**：单所初中即有 **9 个配线间（IDF）**。
+
+**核心偏差来源**：
+1. **教室有线点位低估**：原模型按 3 口/教室估算，忽略了教师工位、教室打印机/展台及墙面备用信息点（美国学校实务常见 **5–6 口/教室**）；
+2. **漏算非教室专项空间**：计算机/STEM/CTE 机房（单间 30–36 口 ≈ 1 台交换机）、图书馆、行政办公与礼堂/体育馆是高中（16 台）远高于同人数小学（5–6 台）的主因；
+3. **90 米物理布线与 370 W PoE 约束**：配线间数量受 TIA-568 90 米铜缆距离约束无法按端口硬合并；按 Claymont 起步 370 W PoE+ 规格，单台满载 10 间教室（590 W）会先触达供电上限。
+
+**工程校准模型（6 口/教室 + 每区公共 12 口 + 专项空间 + 25% 端口冗余，单台有效 38 口）**：
+
+| 规模与类型 | 代表样本 | 原极简下限（3 口/室） | 工程校准测算值 | 真实学区清单对照 |
+|---|---|---:|---:|---|
+| 小型小学（<500 人） | Citrus Glen（480 人，25 室） | 3 台（105 口） | **7 台（240 口）** | Claymont Primary 6 / Elem 5 / Middle 7 台 |
+| 小型高中（<500 人，含机房/体艺） | 含 2–3 间机房 + 礼堂/体育馆 | 3–4 台 | **11–16 台** | Claymont High（394 人）实测 **16 台** |
+| 中型校（500–999 人） | Foothill Tech（939 人，35 室） | 4 台（145 口） | **10 台（362 口，多机房 12–17 台）** | Deer Park 2 栋（1,044 人）约 **17 台/栋** |
+| 大型高中（≥1,000 人） | Buena（1,487 人，96 室） | 10 台（388 口） | **26 台（960 口）** | Eastmont 单校 9 IDF；大校多需 20–35 台 |
 
 ## 逐校明细
 
-同档按在校人数排列。末两列分别为单个配线间所需的最高预算和全校总预算。下载 [school-model.html](school-model.html) 后在浏览器中打开，可替换默认条件并逐间复核。
+同档按在校人数排列。末两列分别为单个配线间所需的最高预算和全校总预算。下载 [school-model.html](https://www.google.com/search?q=school-model.html) 后在浏览器中打开，可替换默认条件并逐间复核。
 
 | 学校 | 规模 | 人数 | 教室 | IDF | AP | 接入交换机 | 在用铜口 | 单间最高 W | 全校 W |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|

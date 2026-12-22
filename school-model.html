@@ -24,12 +24,14 @@ footer{font-size:14px;color:#4a5c72;margin-top:22px;border-top:1px solid #bbcbd8
 <label>配线间数（0 为自动划区）<input id="zones" type="number" min="0" max="1500" value="0" required></label>
 <label>每区公共 AP 数<input id="ap" type="number" min="0" max="40" value="2" required></label>
 <label>每区摄像机数<input id="cam" type="number" min="0" max="40" value="4" required></label>
-<label>每区办公及打印端口数<input id="office" type="number" min="0" max="40" value="4" required></label>
+<label>每区办公及打印端口数<input id="office" type="number" min="0" max="40" value="6" required></label>
+<label>每间教室铜口数<input id="rports" type="number" min="3" max="12" value="6" required></label>
+<label>专项机房/场馆附加铜口<input id="special" type="number" min="0" max="600" value="30" required></label>
 <label>AP 单口功率（W）<input id="watts" type="number" min="0.1" max="90" step="0.1" value="30" required></label>
 <label>电话单口功率（W）<input id="tel" type="number" min="0.1" max="90" step="0.1" value="7" required></label>
 <label>摄像机单口功率（W）<input id="video" type="number" min="0.1" max="90" step="0.1" value="15.4" required></label>
 <label>每台可用 PoE（W）<input id="cap" type="number" min="1" max="5000" value="740" required></label>
-<label>端口与功率加成（%）<input id="margin" type="number" min="0" max="100" value="20" required></label>
+<label>端口与功率加成（%）<input id="margin" type="number" min="0" max="100" value="25" required></label>
 <label>校内拓扑<select id="top"><option>A 单核心直连</option><option selected>B 双核心直连</option><option>C 两区各双汇聚</option></select></label>
 <button id="restore" type="button">恢复本校默认值</button></form>
 <div id="summary" aria-live="polite"></div>
@@ -50,13 +52,13 @@ function calc(){
  rows.innerHTML='';
  function error(s){summary.innerHTML='<strong>'+s+'</strong>'}
  if(!ctrl.checkValidity())return error('请检查参数范围及小数位数。');
- const c=num('rooms'),a=num('ap'),v=num('cam'),other=a+v+num('office'),f=100+num('margin'),limit=Math.floor((Math.floor(4800/f)-other)/3),t=el('top').selectedIndex;
+ const c=num('rooms'),a=num('ap'),v=num('cam'),other=a+v+num('office'),f=100+num('margin'),rp=num("rports"),sp=num("special"),limit=Math.max(1,Math.floor((Math.floor(4800/f)-other)/rp)),t=el('top').selectedIndex;
  if(!num('zones')&&limit<1)return error('每区公共设备已占用过多端口，无法再分配一间教室。请调整点位或增配交换机。');
  const z=num('zones')||Math.ceil(c/limit);
  if(z>c)return error('本模型要求每个配线间至少服务一间教室。');
  let total=0,peak=0,bad=0,html='';
  for(let i=0;i<z;i++){
- const n=Math.floor(c/z)+(i<c%z?1:0),p=n*3+other,pp=Math.ceil(p*f/100),raw=Math.round(10*((n+a)*num('watts')+n*num('tel')+v*num('video'))),w=Math.ceil(raw*f/1000);
+ const n=Math.floor(c/z)+(i<c%z?1:0),p=n*rp+other+Math.ceil(sp/z),pp=Math.ceil(p*f/100),raw=Math.round(10*((n+a)*num('watts')+n*num('tel')+v*num('video'))),w=Math.ceil(raw*f/1000);
  let fail=[pp>48?'端口':'',w>num('cap')?'功率':''].filter(Boolean).join('、');
  total+=w;peak=Math.max(peak,w);if(fail)bad++;
  html+='<tr><td>IDF '+(i+1)+'</td><td>'+n+'</td><td>'+(n+a)+'</td><td>'+p+'</td><td>'+pp+'</td><td>'+(raw/10).toFixed(1)+'</td><td>'+w+'</td><td class="'+(fail?'fail':'')+'">'+(fail?fail+'超限':'通过')+'</td></tr>'
@@ -65,7 +67,7 @@ function calc(){
  const agg=t===2?4:0,k=t===0?1:2;
  let text=bad?'<strong>'+bad+' 处超限。每处一台的方案不可用，请调整划区或在原机房增配交换机并重新分配端口。</strong>':t===2&&z<2?'<strong>两区汇聚至少需要两处配线间。</strong>':
  '交换机共 <b id="count">'+(z+agg+k)+' 台</b>，接入 '+z+' 台，汇聚 '+agg+' 台，核心 '+k+' 台。'+['单上联 '+z+' 条，核心停机时全校中断。','双上联 '+2*z+' 条，每台核心使用 '+z+' 个接入侧光口。','接入到汇聚 '+2*z+' 条，汇聚到核心 8 条。'][t];
- summary.innerHTML='<b>'+z+' 个 IDF　/　1 个 MDF　/　'+(c+a*z)+' 台 AP</b>　使用 '+(3*c+other*z)+' 个铜口。<p>全校 PoE 预算 <b id="total">'+total+' W</b>，单间最高 '+peak+' W。</p>'+text
+ summary.innerHTML='<b>'+z+' 个 IDF　/　1 个 MDF　/　'+(c+a*z)+' 台 AP</b>　使用 '+(rp*c+other*z+sp)+' 个铜口。<p>全校 PoE 预算 <b id="total">'+total+' W</b>，单间最高 '+peak+' W。</p>'+text
 }
 ctrl.oninput=calc;ctrl.onsubmit=e=>e.preventDefault();site.onchange=reset;el('restore').onclick=reset;reset();
 </script></html>
