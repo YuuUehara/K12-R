@@ -2,11 +2,13 @@
 
 [PowerPoint](K12-R.pptx) · [PDF](K12-R.pdf) · [设备对照 CSV](vendor-equipment.csv)
 
+第 40 页按公开资料归类，第 41–47 页展示学区网络，随后按层级对照。第 4–5 页的设备清单另见[规模依据](scale.md)。各学区资料独立使用。
+
 ## 七个学区的部署拓扑
 
 每张图对应一家厂商公开的一个美国学区案例。实线表示业务连接，虚线表示管理或认证关系。图中省略部分物理链路，中间节点代表相应的网络功能。连线数量不代表实际端口数量。具体型号未公开时，只列厂商确认的产品系列或功能。
 
-### 34　Cisco · West Ada
+### 41　Cisco · West Ada
 
 学区保留 Catalyst 核心，逐步将接入网络的日常管理迁移到 Meraki Dashboard。
 
@@ -16,7 +18,7 @@
 
 资料来源　[Cisco West Ada School District，Transitioning to cloud management 与 Gaining visibility beyond the campus WAN](https://www.cisco.com/site/us/en/about/case-studies-customer-stories/west-ada-school-district.html)
 
-### 35　HPE Aruba · Pflugerville ISD
+### 42　HPE Aruba · Pflugerville ISD
 
 学区使用 ClearPass 管理有线和无线准入，学校通过 CX 交换网络访问学区数据中心。
 
@@ -26,7 +28,7 @@ ClearPass 同时为有线和无线设备授权，Central 负责集中管理。�
 
 资料来源　[HPE Powering educational excellence，Implementing Zero Trust for wired devices、数据中心与 Solution 清单](https://www.hpe.com/psnow/downloadDoc/Powering%20educational%20excellence%20-%20Pflugerville%20ISD-a00140715enw.pdf?id=a00140715enw)
 
-### 36　Juniper Mist · Dalton Public Schools
+### 43　Juniper Mist · Dalton Public Schools
 
 Dalton 公立学校把校园交换网络分成核心、汇聚和接入三层，数据中心另设机架交换机。
 
@@ -36,7 +38,7 @@ Dalton 公立学校把校园交换网络分成核心、汇聚和接入三层，�
 
 资料来源　[Juniper Dalton Public Schools，Overview 及第 2 页 Marvis earns extra credit](https://www.juniper.net/content/dam/www/assets/case-studies/us/en/2022/dalton-public-schools-georgia-case-study.pdf)
 
-### 37　Extreme Networks · Green Bay Area
+### 44　Extreme Networks · Green Bay Area
 
 学区通过 Extreme Fabric 划分访问范围，网络准入系统按设备和用户身份限制资源访问。
 
@@ -46,17 +48,17 @@ Extreme Fabric 对业务分区，Extreme NAC 按用户和设备身份授权。�
 
 资料来源　[Extreme Networks Green Bay Area Public Schools，Extreme Solutions 和 Results](https://www.extremenetworks.com/resources/case-study/how-green-bay-public-schools-transformed-their-network)
 
-### 38　RUCKUS · St. Martin Parish
+### 45　RUCKUS · St. Martin Parish
 
 学区通过城域光纤连接学校和两座数据中心。各校在校内汇聚接入流量，室内外均有无线覆盖。
 
 ![RUCKUS · St. Martin Parish 的逻辑拓扑](diagrams/st-martin.png)
 
-案例记录了 495 台在用接入点。两座数据中心通过城域光纤网服务各校，单校线路的冗余方式和具体 ICX 型号未披露。第 45 页另列学区招标时的参考型号。
+案例记录了 495 台在用接入点。两座数据中心通过城域光纤网服务各校，单校线路的冗余方式和具体 ICX 型号未披露。第 52 页另列学区招标时的参考型号。
 
 资料来源　[RUCKUS St. Martin Parish，网络部署与管理说明](https://www.ruckusnetworks.com/resources/case-studies/st-martin-parish/)
 
-### 39　Ubiquiti UniFi · Lakeland
+### 46　Ubiquiti UniFi · Lakeland
 
 学区用两台核心交换机连接各配线间，教室无线、视频监控和门禁共用接入网络。
 
@@ -66,7 +68,7 @@ Extreme Fabric 对业务分区，Extreme NAC 按用户和设备身份授权。�
 
 资料来源　[UniFi Lakeland School District，Core Network & Aggregation、Wi-Fi 和 Cameras & Door Access](https://casestudies.ui.com/case-study/lakeland-school-district-building-a-reliable-budget-friendly-district-network)
 
-### 40　Fortinet · Encinitas Union
+### 47　Fortinet · Encinitas Union
 
 FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，FortiVoice 提供电话服务。
 
@@ -78,9 +80,9 @@ FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，F
 
 ## 分层设备与职责
 
-第 41–44 页的方案顺序与前七张图一致。独立的招标参考和在用清单列在第 45 页，不能据此推断其他学区的设备型号。
+第 48–51 页的方案顺序与前七张图一致。独立的招标参考和在用清单列在第 52 页，不能据此推断其他学区的设备型号。
 
-### 41　学区出口、校际互联与数据中心
+### 48　学区出口、校际互联与数据中心
 
 出口设备连接外网，校际线路连接各校，数据中心交换机连接服务器和存储。三者承担不同职责。
 
@@ -94,7 +96,7 @@ FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，F
 | UniFi | Enterprise Fortress Gateway（EFG） | 网关连接学区网络与外网。 | 部分站点仍使用无线网桥，逐步改用光纤。 |
 | Fortinet | FortiGate | 在网络边界检查流量并执行安全策略。 | 未披露防火墙型号及各校数量。 |
 
-### 42　校内核心、汇聚与有线接入设备
+### 49　校内核心、汇聚与有线接入设备
 
 核心连接各区，汇聚层集中多台接入交换机的上联，接入层连接终端和无线接入点。
 
@@ -108,7 +110,7 @@ FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，F
 | UniFi | 两台 Enterprise Campus 交换机 | Pro 或 Enterprise 系列 | 各配线间连接核心。未披露各台交换机的上联组合。 |
 | Fortinet | 未单列核心与汇聚 | FortiSwitch 系列 | 学区合计 150 台，未披露每所学校的交换层数。 |
 
-### 43　无线接入点与无线管理平台
+### 50　无线接入点与无线管理平台
 
 接入点连接无线终端。控制器和管理平台承担配置、监测或策略管理，具体功能随部署方式而异。
 
@@ -122,7 +124,7 @@ FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，F
 | UniFi | nanoHD、U6 Pro | UniFi 管理界面 | 教室提供无线覆盖，运维人员可通过移动端检查连接状态。 |
 | Fortinet | FortiAP 系列 | FortiGate | 集中管理学区 700 台接入点并向接入点分发更新。 |
 
-### 44　身份准入、安全与集中运维
+### 51　身份准入、安全与集中运维
 
 管理平台负责配置与监测，准入系统决定设备的访问范围。下表只列各学区公开的功能。
 
@@ -136,7 +138,7 @@ FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，F
 | UniFi | UniFi Protect、ENVR、UniFi Door Access | 管理监控录像和门禁。 | 录像存储在本地，授权人员可调阅画面或远程开门。 |
 | Fortinet | FortiGate、FortiLink、FortiVoice | 管理有线与无线网络，提供统一通信。 | FortiVoice 在虚拟机上运行，管理分机与通话。 |
 
-### 45　学区公开文件补充的设备型号
+### 52　学区公开文件补充的设备型号
 
 在用清单记录学区已有的设备。招标文件中的参考型号仅说明采购需求，实际安装型号可能不同。
 
@@ -150,19 +152,19 @@ FortiGate 负责边界安全和无线管理，FortiSwitch 连接校内设备，F
 
 ## 方案差异
 
-第 46 页的订阅与授权说明另见[管理平台授权对照](README.md#主流方案与授权模式对照)。第 47 页的选型条件为调研分析。
+第 53 页的订阅与授权说明另见[管理平台授权对照](README.md#主流方案与授权模式对照)。第 54 页的选型条件为调研分析。
 
-### 47　七个学区方案的部署差异
+### 54　七个学区方案的部署差异
 
 同一类校园网络需求，对应的设备位置和管理方式会随学校数量、既有布线及运维分工变化。
 
 | 方案与页码 | 美国学区 | 方案特点 | 影响选型的条件 |
 |---|---|---|---|
-| Cisco  34 | West Ada | 保留现有核心，分批迁移接入网络的管理。 | 现有交换机与无线控制器支持的管理方式。 |
-| HPE Aruba  35 | Pflugerville | 有线与无线共用身份准入策略。 | 身份目录、终端证书和设备登记是否齐全。 |
-| Juniper Mist  36 | Dalton | 核心、汇聚、接入分别部署，统一监测。 | 配线间分布、光纤路径与汇聚容量。 |
-| Extreme  37 | Green Bay Area | 逻辑分区配合设备准入控制。 | 现有交换设备对分区与授权策略的支持。 |
-| RUCKUS  38 | St. Martin Parish | 城域光纤连接各校与两座数据中心。 | 校点线路的独立性及故障时的剩余带宽。 |
-| UniFi  39 | Lakeland | 无线、摄像机和门禁共享接入网络。 | 配线间供电、视频回传与本地存储容量。 |
-| Fortinet  40 | Encinitas Union | 防火墙统一管理接入，电话系统独立运行。 | 防火墙管理规模、语音平台与供电保障。 |
+| Cisco  41 | West Ada | 保留现有核心，分批迁移接入网络的管理。 | 现有交换机与无线控制器支持的管理方式。 |
+| HPE Aruba  42 | Pflugerville | 有线与无线共用身份准入策略。 | 身份目录、终端证书和设备登记是否齐全。 |
+| Juniper Mist  43 | Dalton | 核心、汇聚、接入分别部署，统一监测。 | 配线间分布、光纤路径与汇聚容量。 |
+| Extreme  44 | Green Bay Area | 逻辑分区配合设备准入控制。 | 现有交换设备对分区与授权策略的支持。 |
+| RUCKUS  45 | St. Martin Parish | 城域光纤连接各校与两座数据中心。 | 校点线路的独立性及故障时的剩余带宽。 |
+| UniFi  46 | Lakeland | 无线、摄像机和门禁共享接入网络。 | 配线间供电、视频回传与本地存储容量。 |
+| Fortinet  47 | Encinitas Union | 防火墙统一管理接入，电话系统独立运行。 | 防火墙管理规模、语音平台与供电保障。 |
 
